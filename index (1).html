@@ -1,0 +1,17 @@
+<h1 id="title"></h1>
+<ul id="skills"></ul>
+<script>
+async function load() {
+  const r = await fetch("hero.json");
+  const hero = await r.json();
+  const title = document.getElementById("title");
+  const list = document.getElementById("skills");
+  title.textContent = hero.name + ", HP " + hero.hp;
+  hero.skills.forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = s;
+    list.append(li);
+  });
+}
+load();
+</script>

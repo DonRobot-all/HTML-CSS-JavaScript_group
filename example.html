@@ -4,22 +4,30 @@
     <meta charset="UTF-8">
     <title>Обо мне</title>
     <style>
-    .grid {
+    .layout {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 200px 1fr;
+        grid-template-areas:
+        "header header"
+        "menu main"
+        "footer footer";
         gap: 10px;
-        
-    }
-    /* .wide { grid-column: span 2; } */
-    div {
-        border: 3px solid;
-    }
+        }   
+        header { grid-area: header; border: 2px solid;}
+        nav { grid-area: menu;border: 2px solid; }
+        main { grid-area: main;border: 2px solid; }
+        footer { grid-area: footer; border: 2px solid;}
+
     </style>
     </head>
+
 <body>
-<div class="grid">
-  <div>1</div><div class="wide">2</div><div>9</div>
-  <div>3</div><div>4</div><div>5</div>
+
+    <div class="layout">
+  <header>header</header>
+  <nav>nav</nav>
+  <main>main</main>
+  <footer>footer</footer>
 </div>
 </body>
 
