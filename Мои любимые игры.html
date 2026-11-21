@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои любимые игры</title>
+  <style>
+    :root { background-color:#f2f3f5; --card:#ffffff; --line:#d5d8de; --ink:#262a33; --muted:#6b7280; --accent:#3f5f8a; --accent-dark:#2f4a6d; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+    .page { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+    /* ШАПКА */
+    header { position: relative; background: var(--accent); color: #fff; border-radius: 10px; padding: 28px 24px 28px 110px; min-height: 120px; }
+    header h1 { margin: 0 0 4px; font-size: 32px; }
+    header p { margin: 0; color: #dbe4f0; }
+
+    /* ВЫПАДАЮЩЕЕ МЕНЮ */
+    .menu { position: absolute; left: 16px; top: 16px; z-index: 10; }
+    .menu summary { cursor: pointer; list-style: none; background: var(--accent-dark); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: bold; user-select: none; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu summary:hover { background: #243a56; }
+    .menu nav { position: absolute; left: 100%; top: 0; margin-left: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px; min-width: 200px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    .menu a { display: block; padding: 8px 12px; color: var(--ink); text-decoration: none; border-radius: 6px; }
+    .menu a:hover { background: var(--bg); color: var(--accent); }
+
+    /* СТРОКИ */
+    .row { display: grid; gap: 12px; margin-top: 12px; scroll-margin-top: 12px; }
+    .row.left  { grid-template-columns: 1fr 220px; }   /* вставка слева, название справа */
+    .row.right { grid-template-columns: 220px 1fr; }   /* название слева, вставка справа */
+    .title { background: var(--card); border: 1px solid var(--line); border-left: 5px solid #5f7f6a; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+    .title h2 { margin: 0 0 6px; font-size: 22px; }
+    .title p { margin: 0; color: var(--muted); font-size: 15px; }
+    .embed { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .embed iframe { display: block; width: 100%; height: 260px; border: 0; }
+    .embed a { display: block; padding: 6px 12px; font-size: 14px; color: var(--accent); border-top: 1px solid var(--line); }
+
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 0 8px; }
+
+    /* Узкий экран: всё в одну колонку */
+    @media (max-width: 700px) {
+      .row.left, .row.right { grid-template-columns: 1fr; }
+      .row.left .title, .row.right .title { order: -1; }
+      header { padding-left: 24px; padding-top: 70px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <details class="menu">
+      <summary>☰ Игры</summary>
+      <nav>
+        <a href="#wow">World of Warcraft</a>
+        <a href="#Norland">Norland</a>
+        <a href="#gta">GTA</a>
+        <a href="#project_zomboid">Project Zomboid</a>
+      </nav>
+    </details>
+    <h1>Мои любимые игры</h1>
+    <p>Небольшая подборка: название, пара слов и страница с другого сайта</p>
+  </header>
+
+  <section class="row left" id="wow">
+    <div class="embed">
+      <iframe src="https://warcraft-forever.ru/?ysclid=mwql7dh056207203550" title="World of Warcraft" loading="lazy"></iframe>
+      <a href="https://warcraft-forever.ru/?ysclid=mwql7dh056207203550" target="_blank">Открыть в новой вкладке</a>
+    </div>
+    <div class="title"><h2>World of Warcraft</h2><p>Онлайн-игра в фэнтезийном мире</p></div>
+  </section>
+
+  <section class="row right" id="Norland">
+    <div class="title"><h2>Norland</h2><p>Почти игра престолов</p></div>
+    <div class="embed">
+      <iframe src="https://norlandgame.com/" title="Norland" loading="lazy"></iframe>
+      <a href="https://norlandgame.com/" target="_blank">Открыть в новой вкладке</a>
+    </div>
+  </section>
+
+  <section class="row left" id="gta">
+    <div class="embed">
+      <iframe src="https://www.rockstargames.com/VI?ysclid=mwqlraj5j7423914896" title="GTA" loading="lazy"></iframe>
+      <a href="https://www.rockstargames.com/VI?ysclid=mwqlraj5j7423914896" target="_blank">Открыть в новой вкладке</a>
+    </div>
+    <div class="title"><h2>GTA VI</h2><p>Дорого богато</p></div>
+  </section>
+
+  <section class="row right" id="project_zomboid">
+    <div class="title"><h2>Project Zomboid</h2><p>Что-то на реалистичном</p></div>
+    <div class="embed">
+      <iframe src="https://project-zomboid.daregamer.net/?etext=2202.m2L6zf6e537gfeZBMuJEUNNDpprRSy_XDxujsciXeHFhcmhybXF6cHF4aG94aGZ1.0023dba74fc31e9946b6daccb4e6c003afe54d15&yclid=11840468508841869311&ybaip=1" title="Norland" loading="lazy"></iframe>
+      <a href="https://project-zomboid.daregamer.net/?etext=2202.m2L6zf6e537gfeZBMuJEUNNDpprRSy_XDxujsciXeHFhcmhybXF6cHF4aG94aGZ1.0023dba74fc31e9946b6daccb4e6c003afe54d15&yclid=11840468508841869311&ybaip=1" target="_blank">Открыть в новой вкладке</a>
+    </div>
+  </section>
+
+  <footer>Одни из многих.</footer>
+</div>
+</body>
+</html>
