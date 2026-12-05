@@ -31,7 +31,7 @@
     .row { display: grid; gap: 12px; margin-top: 12px; scroll-margin-top: 12px; }
     .row.left  { grid-template-columns: 1fr 220px; }   /* вставка слева, название справа */
     .row.right { grid-template-columns: 220px 1fr; }   /* название слева, вставка справа */
-    .title { background: var(--card); border: 1px solid var(--line); border-left: 5px solid #5f7f6a; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+    .title { background: var(--card); border: 1px solid var(--line); border-left: 5px solid #5f7f6a; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; }
     .title h2 { margin: 0 0 6px; font-size: 22px; }
     .title p { margin: 0; color: var(--muted); font-size: 15px; }
     .embed { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -39,7 +39,22 @@
     .embed:hover { transform: translateY(-3px); box-shadow: var(--shadow); } /* 2811 */
     .embed a { display: block; padding: 6px 12px; font-size: 14px; color: var(--accent); border-top: 1px solid var(--line); }
     .embed a:hover { background: var(--muted); color: var(--accent-dark); transition: background 1.3s ease 0s; }  /* 2811 */
-
+    .inner {transition: transform 0.6s; transform-style: preserve-3d;}
+    .card:hover .inner {transform: rotateY(180deg);}
+    .front, .back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      display: flex;
+      /* align-items: center; */
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .front { background: #3f5f8a; }
+    .back {
+      background: #ffffff;
+      transform: rotateY(180deg);
+    }
     /* 2811 */
     /* @keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     header { z-index: 5; animation: appear 0.5s ease-out both; }
@@ -83,7 +98,14 @@
       <iframe src="https://warcraft-forever.ru/?ysclid=mwql7dh056207203550" title="World of Warcraft" loading="lazy"></iframe>
       <a href="https://warcraft-forever.ru/?ysclid=mwql7dh056207203550" target="_blank">Открыть в новой вкладке</a>
     </div>
-    <div class="title"><h2>World of Warcraft</h2><p>Онлайн-игра в фэнтезийном мире</p></div>
+    <div class="title">
+      <div class="card">
+        <div class="inner">
+          <div class="front"><h2>World of Warcraft</h2></div>
+          <div class="back"><p>Онлайн-игра в фэнтезийном мире</p></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="row right" id="Norland">
