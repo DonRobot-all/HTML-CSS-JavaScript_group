@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Только CSS: примеры без JavaScript</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{--bg:#f6f0fa;--card:#fff;--text:#25182f;--muted:#6e5c7c;--line:#e2d3ee;--soft:#f1e7f8;--accent:#8a2589;
+ margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,"Segoe UI",Roboto,Carlito,sans-serif;transition:background .3s,color .3s}
+body:has(#darkmode:checked){--bg:#14101c;--card:#1e1830;--text:#f1e9f8;--muted:#b9a9c9;--line:#3a2f52;--soft:#2a2140;--accent:#d68bd5}
+#darkmode{position:absolute;opacity:0;pointer-events:none}
+body:has(#darkmode:focus-visible) .top .switch{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;
+ background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top b{font-size:18px}
+.top nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.top nav a{color:var(--text);text-decoration:none;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:15px}
+.top nav a:hover{background:var(--accent);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 90px}
+.hero{padding:34px 30px;border-radius:24px;color:#fff;margin-bottom:34px;
+ background:linear-gradient(120deg,#972996,#5b1d8f,#1b7bd8);background-size:200% 200%;animation:heroflow 12s ease-in-out infinite alternate}
+@keyframes heroflow{to{background-position:100% 100%}}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.hero p{margin:0;max-width:760px;font-size:19px;opacity:.95}
+.hero .badge{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);font-weight:700;font-size:15px}
+h2{font-size:28px;margin:44px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{margin:0;font-size:21px}
+.card p{margin:0}
+.desc{color:var(--muted);font-size:16px}
+.keys{font-size:13px;color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.stage{position:relative;background:var(--soft);border-radius:14px;padding:18px;min-height:140px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;overflow:hidden}
+.stage.block{display:block}
+.stage.free{overflow:visible}
+.note{font-size:14px;color:var(--muted);background:var(--soft);border-left:4px solid var(--accent);padding:6px 12px;border-radius:0 8px 8px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--accent);padding:4px 0}
+pre{margin:8px 0 0;padding:14px;border-radius:12px;background:#22102f;color:#eadcf5;overflow:auto;font:14px/1.5 ui-monospace,Consolas,monospace;max-height:420px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+body:has(#darkmode:checked) button,body:has(#darkmode:checked) .btn{color:#1b0f27}
+button:hover,.btn:hover{filter:brightness(1.1)}
+@media (max-width:700px){.top nav{display:none}}
+footer{margin-top:50px;color:var(--muted);text-align:center;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== демо ===== */
+.tabs { position: relative; display: flex; flex-wrap: wrap; width: 100%; }
+.tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs label {
+  padding: 10px 20px; cursor: pointer;
+  border-bottom: 4px solid transparent; font-weight: 700;
+}
+.tabs input:checked + label { color: var(--accent); border-color: var(--accent); }
+.tabs input:focus-visible + label { outline: 2px solid var(--accent); }
+.panel { display: none; width: 100%; order: 9; padding: 16px 4px; }
+#tb1:checked ~ .p1,
+#tb2:checked ~ .p2,
+#tb3:checked ~ .p3 { display: block; animation: fadein .4s; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } }
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: rgba(20, 10, 30, .6);
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.modal:target { opacity: 1; visibility: visible; }
+.modal-bg { position: absolute; inset: 0; }
+.modal-win {
+  position: relative; width: min(360px, 90vw);
+  background: var(--card); color: var(--text);
+  padding: 24px; border-radius: 18px;
+  transform: scale(.85); transition: transform .3s;
+}
+.modal:target .modal-win { transform: none; }
+.car {
+  display: flex; gap: 12px; width: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+.slide {
+  flex: 0 0 78%; height: 150px;
+  scroll-snap-align: center;
+  display: grid; place-items: center;
+  border-radius: 16px; color: #fff;
+  font-size: 56px; font-weight: 700;
+}
+.s1 { background: linear-gradient(135deg, #972996, #d46bd3); }
+.s2 { background: linear-gradient(135deg, #1b7bd8, #19e6ff); }
+.s3 { background: linear-gradient(135deg, #e8590c, #ffd400); }
+.s4 { background: linear-gradient(135deg, #1a9a55, #8be04e); }
+.tip { position: relative; }
+.tip::after {
+  content: attr(data-tip);
+  position: absolute; bottom: 130%; left: 50%;
+  transform: translate(-50%, 6px);
+  background: #2b1a3a; color: #fff;
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 15px; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: .2s;
+}
+.tip:hover::after,
+.tip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+body {
+  --bg: #f6f0fa; --card: #fff; --text: #25182f;
+  background: var(--bg); color: var(--text);
+}
+body:has(#darkmode:checked) {
+  --bg: #14101c; --card: #1e1830; --text: #f1e9f8;
+}
+.switch {
+  width: 64px; height: 34px; border-radius: 17px;
+  background: #cdb6dd; position: relative; cursor: pointer;
+  transition: background .3s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 4px; left: 4px;
+  width: 26px; height: 26px; border-radius: 50%; background: #fff;
+  transition: transform .3s;
+}
+body:has(#darkmode:checked) .switch { background: var(--accent); }
+body:has(#darkmode:checked) .switch::after { transform: translateX(30px); }
+.sr { width: 100%; height: 250px; overflow-y: auto; padding: 4px 8px; }
+.sr-item {
+  margin: 0 0 14px; padding: 26px; border-radius: 14px;
+  background: var(--accent); color: #fff;
+  font-size: 24px; font-weight: 700; text-align: center;
+}
+@supports (animation-timeline: view()) {
+  .sr-item {
+    animation: pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateX(-70px) scale(.8); }
+  to { opacity: 1; transform: none; }
+}
+.read-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 100;
+  background: linear-gradient(90deg, #972996, #19e6ff);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow { to { transform: scaleX(1); } }
+.par {
+  width: 100%; height: 260px; border-radius: 14px;
+  overflow-x: hidden; overflow-y: auto;
+  perspective: 1px; perspective-origin: 0 0;
+  background: #1b1035;
+}
+.par-far, .par-mid {
+  position: absolute; top: 0; left: 0; width: 100%;
+  transform-origin: 0 0;
+}
+.par-far {
+  height: 320px; transform: translateZ(-2px) scale(3);
+  background: radial-gradient(#fff 1px, transparent 1.6px) 0 0 / 28px 28px;
+}
+.par-mid {
+  height: 420px; transform: translateZ(-1px) scale(2);
+  background:
+    radial-gradient(ellipse 90px 50px at 25% 70%, #6b2a9e 98%, transparent),
+    radial-gradient(ellipse 120px 70px at 70% 76%, #8a3bc0 98%, transparent),
+    linear-gradient(transparent 80%, #5b1d8f 80%);
+}
+.par-front {
+  position: relative; height: 760px; padding: 24px; color: #fff;
+}
+.par-front h4, .par-front p { margin: 0 0 8px; }
+.par-2 { margin-top: 200px !important; }
+.par-3 { margin-top: 160px !important; font-weight: 700; }
+@property --ang {
+  syntax: "<angle>"; initial-value: 0deg; inherits: false;
+}
+.gb {
+  padding: 26px 22px; font-weight: 700; border-radius: 16px;
+  border: 4px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--ang), #972996, #19e6ff, #ffd400, #972996) border-box;
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { to { --ang: 360deg; } }
+
+.flow {
+  border: 0; color: #fff; font-weight: 700;
+  background: linear-gradient(90deg, #972996, #19e6ff, #ffd400, #972996);
+  background-size: 300% 100%;
+  animation: slide 5s linear infinite;
+}
+@keyframes slide { to { background-position: -300% 0; } }
+.ring-load {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 5px solid var(--line); border-top-color: var(--accent);
+  animation: turn .9s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.dots { display: flex; gap: 6px; }
+.dots i {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--accent);
+  animation: bounce 1s infinite ease-in-out;
+}
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 50% { transform: translateY(-14px); } }
+
+.bars { display: flex; gap: 4px; align-items: center; height: 44px; }
+.bars i {
+  width: 8px; height: 100%; background: var(--accent);
+  animation: eq 1s infinite ease-in-out;
+}
+.bars i:nth-child(2) { animation-delay: .15s; }
+.bars i:nth-child(3) { animation-delay: .3s; }
+.bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+.skel { width: 100%; max-width: 240px; display: grid; gap: 8px; }
+.sk {
+  height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, var(--line) 25%, var(--soft) 50%, var(--line) 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+}
+.sk-a { width: 60%; } .sk-c { width: 80%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.fld { position: relative; margin-bottom: 14px; }
+.fld input {
+  width: 100%; box-sizing: border-box; padding: 22px 14px 8px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--text); font-size: 17px;
+  transition: border-color .2s;
+}
+.fld label {
+  position: absolute; left: 16px; top: 15px;
+  color: var(--muted); pointer-events: none; transition: .2s;
+}
+.fld input:focus + label,
+.fld input:not(:placeholder-shown) + label {
+  top: 4px; font-size: 12px; color: var(--accent);
+}
+.fld input:focus { outline: none; border-color: var(--accent); }
+.fld input:not(:placeholder-shown):valid { border-color: #1a9a55; }
+.fld input:not(:placeholder-shown):invalid { border-color: #d9363e; }
+.fld small { display: none; color: #d9363e; font-size: 13px; padding-left: 6px; }
+.fld input:not(:placeholder-shown):invalid ~ small { display: block; }
+.form:invalid button { opacity: .4; pointer-events: none; }
+.gl {
+  position: relative; overflow: hidden; width: 100%; height: 230px;
+  background: #1b1035; border-radius: 14px;
+}
+.gl i {
+  position: absolute; width: 110px; height: 110px; border-radius: 50%;
+  animation: float 7s ease-in-out infinite alternate;
+}
+.b1 { background: #ff4fa3; left: 12%; top: 10%; }
+.b2 { background: #19e6ff; right: 14%; top: 40%; animation-delay: -2s; }
+.b3 { background: #ffd400; left: 40%; bottom: 4%; animation-delay: -4s; }
+@keyframes float { to { transform: translate(40px, -30px) scale(1.2); } }
+.gl-card {
+  position: absolute; inset: 36px 34px; padding: 18px; color: #fff;
+  background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .4); border-radius: 18px;
+}
+.gl-card h4, .gl-card p { margin: 0 0 6px; }
+.pie {
+  width: 130px; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(#972996 0 45%, #19e6ff 0 72%, #ffd400 0 100%);
+}
+@property --p { syntax: "<integer>"; initial-value: 0; inherits: true; }
+.ring-box {
+  --p: 72; position: relative; width: 130px; aspect-ratio: 1;
+  display: grid; place-items: center;
+  animation: fill 3s ease-in-out infinite alternate;
+}
+.ring-box::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent 64%, #000 65%);
+          mask: radial-gradient(farthest-side, transparent 64%, #000 65%);
+}
+.ring-box::after {
+  counter-reset: n var(--p); content: counter(n) "%";
+  font-size: 28px; font-weight: 700;
+}
+@keyframes fill { from { --p: 0; } }
+.shape {
+  width: 78px; height: 78px;
+  background: linear-gradient(135deg, #972996, #19e6ff);
+}
+.star {
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+                     50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.hex { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.arrow {
+  clip-path: polygon(0 25%, 55% 25%, 55% 0, 100% 50%, 55% 100%, 55% 75%, 0 75%);
+}
+.morph {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: clip-path .5s;
+}
+.morph:hover { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.scene {
+  position: relative; width: 100%; max-width: 340px; height: 210px;
+  overflow: hidden; border-radius: 14px;
+  background: linear-gradient(#8fdcff, #eafaff);
+}
+.sun {
+  position: absolute; top: 18px; right: 26px; width: 48px; height: 48px;
+  border-radius: 50%; background: #ffd400;
+  box-shadow: 0 0 0 8px #ffe55c88, 0 0 0 18px #ffe55c44;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow { to { transform: scale(1.12); } }
+.cloud {
+  position: absolute; top: 34px; left: -80px; width: 64px; height: 22px;
+  background: #fff; border-radius: 22px; animation: drift 16s linear infinite;
+}
+.cloud::before {
+  content: ""; position: absolute; left: 14px; top: -14px;
+  width: 30px; height: 30px; border-radius: 50%; background: #fff;
+}
+@keyframes drift { to { transform: translateX(480px); } }
+.ground { position: absolute; inset: auto 0 0; height: 52px; background: #6cc070; }
+.house {
+  position: absolute; left: 50%; bottom: 38px; margin-left: -60px;
+  width: 120px; height: 82px; background: #e8b88a;
+}
+.house::before {              /* крыша */
+  content: ""; position: absolute; left: -14px; top: -48px;
+  border-left: 74px solid transparent; border-right: 74px solid transparent;
+  border-bottom: 50px solid #b5442f;
+}
+.house::after {               /* дверь */
+  content: ""; position: absolute; left: 46px; bottom: 0;
+  width: 28px; height: 48px; background: #7a4a2a; border-radius: 14px 14px 0 0;
+}
+.win {                        /* окно + второе окно тенью */
+  position: absolute; left: 12px; top: 16px; width: 24px; height: 24px;
+  background: #bfe9ff; box-shadow: 72px 0 0 #bfe9ff;
+}
+.pic {
+  width: 74px; height: 74px; border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 30%, #ffd400 0 16%, transparent 17%),
+    linear-gradient(160deg, #19e6ff, #972996);
+  transition: filter .4s;
+}
+.p-gray  { filter: grayscale(1); }
+.p-sepia { filter: sepia(1); }
+.p-hue   { filter: hue-rotate(110deg) saturate(1.4); }
+.p-inv   { filter: invert(1); }
+.pic:hover { filter: none; }
+</style></head>
+<body>
+<input type="checkbox" id="darkmode" aria-label="Тёмная тема">
+<div class="read-progress"></div>
+<header class="top"><b>Только CSS</b><label class="switch" for="darkmode" title="День / ночь"></label><nav><a href="#g1">Интерактив без скриптов</a><a href="#g2">Прокрутка и анимации</a><a href="#g3">Формы, фигуры и рисунки</a></nav></header>
+<main>
+<section class="hero"><h1>Что умеет CSS без JavaScript</h1><p>Вкладки, окна, карусели, темы, подсказки, проверка форм, анимации при прокрутке. В каждой карточке есть рабочий пример и код под кнопкой «Показать код».</p><span class="badge">На странице нет ни одной строки JS</span></section>
+<h2 id="g1">Интерактив без скриптов</h2><div class="grid"><article class="card" id="c-tabs">
+<h3>Вкладки</h3>
+<p class="keys">input[type=radio] · :checked · ~</p>
+<p class="desc">Скрытые радиокнопки помнят, какая вкладка выбрана. Селектор :checked показывает нужную панель.</p>
+<div class="stage"><div class="tabs">
+  <input type="radio" name="tb" id="tb1" checked>
+  <label for="tb1">HTML</label>
+  <input type="radio" name="tb" id="tb2">
+  <label for="tb2">CSS</label>
+  <input type="radio" name="tb" id="tb3">
+  <label for="tb3">Итог</label>
+
+  <div class="panel p1">HTML — это скелет страницы.</div>
+  <div class="panel p2">CSS — это одежда и анимация.</div>
+  <div class="panel p3">Вместе они делают сайт.</div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;tabs&quot;&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;tb&quot; id=&quot;tb1&quot; checked&gt;
+  &lt;label for=&quot;tb1&quot;&gt;HTML&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;tb&quot; id=&quot;tb2&quot;&gt;
+  &lt;label for=&quot;tb2&quot;&gt;CSS&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;tb&quot; id=&quot;tb3&quot;&gt;
+  &lt;label for=&quot;tb3&quot;&gt;Итог&lt;/label&gt;
+
+  &lt;div class=&quot;panel p1&quot;&gt;HTML — это скелет страницы.&lt;/div&gt;
+  &lt;div class=&quot;panel p2&quot;&gt;CSS — это одежда и анимация.&lt;/div&gt;
+  &lt;div class=&quot;panel p3&quot;&gt;Вместе они делают сайт.&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.tabs { position: relative; display: flex; flex-wrap: wrap; width: 100%; }
+.tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs label {
+  padding: 10px 20px; cursor: pointer;
+  border-bottom: 4px solid transparent; font-weight: 700;
+}
+.tabs input:checked + label { color: var(--accent); border-color: var(--accent); }
+.tabs input:focus-visible + label { outline: 2px solid var(--accent); }
+.panel { display: none; width: 100%; order: 9; padding: 16px 4px; }
+#tb1:checked ~ .p1,
+#tb2:checked ~ .p2,
+#tb3:checked ~ .p3 { display: block; animation: fadein .4s; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } }</code></pre></details>
+</article>
+<article class="card" id="c-modal">
+<h3>Модальное окно</h3>
+<p class="keys">a[href=#id] · :target</p>
+<p class="desc">Ссылка ведёт на якорь, и элемент с этим id получает состояние :target. Окно появляется, а ссылка «Закрыть» возвращает на карточку.</p>
+<div class="stage free"><a class="btn" href="#modal-box">Открыть окно</a>
+
+<div class="modal" id="modal-box">
+  <a class="modal-bg" href="#c-modal"></a>
+  <div class="modal-win">
+    <h4>Привет!</h4>
+    <p>Это окно открыто без JavaScript.</p>
+    <a class="btn" href="#c-modal">Закрыть</a>
+  </div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;a class=&quot;btn&quot; href=&quot;#modal-box&quot;&gt;Открыть окно&lt;/a&gt;
+
+&lt;div class=&quot;modal&quot; id=&quot;modal-box&quot;&gt;
+  &lt;a class=&quot;modal-bg&quot; href=&quot;#c-modal&quot;&gt;&lt;/a&gt;
+  &lt;div class=&quot;modal-win&quot;&gt;
+    &lt;h4&gt;Привет!&lt;/h4&gt;
+    &lt;p&gt;Это окно открыто без JavaScript.&lt;/p&gt;
+    &lt;a class=&quot;btn&quot; href=&quot;#c-modal&quot;&gt;Закрыть&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: rgba(20, 10, 30, .6);
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.modal:target { opacity: 1; visibility: visible; }
+.modal-bg { position: absolute; inset: 0; }
+.modal-win {
+  position: relative; width: min(360px, 90vw);
+  background: var(--card); color: var(--text);
+  padding: 24px; border-radius: 18px;
+  transform: scale(.85); transition: transform .3s;
+}
+.modal:target .modal-win { transform: none; }</code></pre></details>
+</article>
+<article class="card" id="c-carousel">
+<h3>Карусель с прилипанием</h3>
+<p class="keys">scroll-snap-type · scroll-snap-align</p>
+<p class="desc">Обычная горизонтальная прокрутка, которая «прилипает» к карточкам. Листается пальцем, мышью и стрелками клавиатуры.</p>
+<div class="stage block"><div class="car">
+  <div class="slide s1">1</div>
+  <div class="slide s2">2</div>
+  <div class="slide s3">3</div>
+  <div class="slide s4">4</div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;car&quot;&gt;
+  &lt;div class=&quot;slide s1&quot;&gt;1&lt;/div&gt;
+  &lt;div class=&quot;slide s2&quot;&gt;2&lt;/div&gt;
+  &lt;div class=&quot;slide s3&quot;&gt;3&lt;/div&gt;
+  &lt;div class=&quot;slide s4&quot;&gt;4&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.car {
+  display: flex; gap: 12px; width: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+.slide {
+  flex: 0 0 78%; height: 150px;
+  scroll-snap-align: center;
+  display: grid; place-items: center;
+  border-radius: 16px; color: #fff;
+  font-size: 56px; font-weight: 700;
+}
+.s1 { background: linear-gradient(135deg, #972996, #d46bd3); }
+.s2 { background: linear-gradient(135deg, #1b7bd8, #19e6ff); }
+.s3 { background: linear-gradient(135deg, #e8590c, #ffd400); }
+.s4 { background: linear-gradient(135deg, #1a9a55, #8be04e); }</code></pre></details>
+</article>
+<article class="card" id="c-tooltip">
+<h3>Подсказки</h3>
+<p class="keys">::after · content: attr()</p>
+<p class="desc">Текст подсказки лежит в атрибуте data-tip, а псевдоэлемент достаёт его через attr(). Разметка остаётся чистой.</p>
+<div class="stage"><button class="tip" data-tip="Я подсказка!">Наведи</button>
+<button class="tip" data-tip="Работает и с Tab">Или Tab</button>
+<button class="tip" data-tip="Без единой строки JS">Третья</button></div>
+<details><summary>Показать код</summary><pre><code>&lt;button class=&quot;tip&quot; data-tip=&quot;Я подсказка!&quot;&gt;Наведи&lt;/button&gt;
+&lt;button class=&quot;tip&quot; data-tip=&quot;Работает и с Tab&quot;&gt;Или Tab&lt;/button&gt;
+&lt;button class=&quot;tip&quot; data-tip=&quot;Без единой строки JS&quot;&gt;Третья&lt;/button&gt;
+
+/* CSS */
+.tip { position: relative; }
+.tip::after {
+  content: attr(data-tip);
+  position: absolute; bottom: 130%; left: 50%;
+  transform: translate(-50%, 6px);
+  background: #2b1a3a; color: #fff;
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 15px; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: .2s;
+}
+.tip:hover::after,
+.tip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }</code></pre></details>
+</article>
+<article class="card" id="c-theme">
+<h3>Тема день / ночь для всей страницы</h3>
+<p class="keys">input:checked · :has() · переменные</p>
+<p class="desc">Скрытый флажок стоит в начале страницы. Селектор body:has(:checked) меняет переменные цвета, и перекрашивается всё. Попробуйте переключатель здесь или в шапке.</p>
+<div class="stage"><label class="switch" for="darkmode" title="Переключить тему"></label><span class="desc">← нажмите</span></div>
+<details><summary>Показать код</summary><pre><code>&lt;input type=&quot;checkbox&quot; id=&quot;darkmode&quot;&gt; &lt;!-- в начале body --&gt;
+
+&lt;label class=&quot;switch&quot; for=&quot;darkmode&quot;&gt;&lt;/label&gt;
+
+/* CSS */
+body {
+  --bg: #f6f0fa; --card: #fff; --text: #25182f;
+  background: var(--bg); color: var(--text);
+}
+body:has(#darkmode:checked) {
+  --bg: #14101c; --card: #1e1830; --text: #f1e9f8;
+}
+.switch {
+  width: 64px; height: 34px; border-radius: 17px;
+  background: #cdb6dd; position: relative; cursor: pointer;
+  transition: background .3s;
+}
+.switch::after {
+  content: &quot;&quot;; position: absolute; top: 4px; left: 4px;
+  width: 26px; height: 26px; border-radius: 50%; background: #fff;
+  transition: transform .3s;
+}
+body:has(#darkmode:checked) .switch { background: var(--accent); }
+body:has(#darkmode:checked) .switch::after { transform: translateX(30px); }</code></pre></details>
+</article></div><h2 id="g2">Прокрутка и анимации</h2><div class="grid"><article class="card" id="c-reveal">
+<h3>Появление при прокрутке</h3>
+<p class="keys">animation-timeline: view() · animation-range</p>
+<p class="desc">Анимация привязана не ко времени, а к положению элемента при прокрутке. Прокрутите окошко: карточки въезжают по мере появления.</p>
+<div class="stage"><div class="sr">
+  <div class="sr-item">Раз</div>
+  <div class="sr-item">Два</div>
+  <div class="sr-item">Три</div>
+  <div class="sr-item">Четыре</div>
+  <div class="sr-item">Пять</div>
+  <div class="sr-item">Шесть</div>
+</div></div><p class="note">Нужен свежий Chrome, Edge или Safari 26. В Firefox карточки просто видны сразу: страница не ломается.</p>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;sr&quot;&gt;
+  &lt;div class=&quot;sr-item&quot;&gt;Раз&lt;/div&gt;
+  &lt;div class=&quot;sr-item&quot;&gt;Два&lt;/div&gt;
+  &lt;div class=&quot;sr-item&quot;&gt;Три&lt;/div&gt;
+  &lt;div class=&quot;sr-item&quot;&gt;Четыре&lt;/div&gt;
+  &lt;div class=&quot;sr-item&quot;&gt;Пять&lt;/div&gt;
+  &lt;div class=&quot;sr-item&quot;&gt;Шесть&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.sr { width: 100%; height: 250px; overflow-y: auto; padding: 4px 8px; }
+.sr-item {
+  margin: 0 0 14px; padding: 26px; border-radius: 14px;
+  background: var(--accent); color: #fff;
+  font-size: 24px; font-weight: 700; text-align: center;
+}
+@supports (animation-timeline: view()) {
+  .sr-item {
+    animation: pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateX(-70px) scale(.8); }
+  to { opacity: 1; transform: none; }
+}</code></pre></details>
+</article>
+<article class="card" id="c-progress">
+<h3>Полоска прогресса чтения</h3>
+<p class="keys">animation-timeline: scroll(root)</p>
+<p class="desc">Тонкая полоска вверху страницы растёт по мере прокрутки. Она работает прямо сейчас: покрутите страницу и посмотрите на верхний край.</p>
+<div class="stage"><p class="desc" style="text-align:center">Посмотрите на самый верх окна:<br>полоска уже растёт вместе с прокруткой.</p></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;read-progress&quot;&gt;&lt;/div&gt;
+
+/* CSS */
+.read-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 100;
+  background: linear-gradient(90deg, #972996, #19e6ff);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow { to { transform: scaleX(1); } }</code></pre></details>
+</article>
+<article class="card" id="c-parallax">
+<h3>Параллакс</h3>
+<p class="keys">perspective · translateZ · scale</p>
+<p class="desc">Слои на разной глубине прокручиваются с разной скоростью. Дальний фон отстаёт, ближний бежит вместе с текстом.</p>
+<div class="stage"><div class="par">
+  <div class="par-far"></div>
+  <div class="par-mid"></div>
+  <div class="par-front">
+    <h4>Прокрути вниз ↓</h4>
+    <p>Звёзды далеко, холмы ближе.</p>
+    <p class="par-2">Видишь? Слои движутся с разной скоростью.</p>
+    <p class="par-3">Это называется параллакс.</p>
+  </div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;par&quot;&gt;
+  &lt;div class=&quot;par-far&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;par-mid&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;par-front&quot;&gt;
+    &lt;h4&gt;Прокрути вниз ↓&lt;/h4&gt;
+    &lt;p&gt;Звёзды далеко, холмы ближе.&lt;/p&gt;
+    &lt;p class=&quot;par-2&quot;&gt;Видишь? Слои движутся с разной скоростью.&lt;/p&gt;
+    &lt;p class=&quot;par-3&quot;&gt;Это называется параллакс.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.par {
+  width: 100%; height: 260px; border-radius: 14px;
+  overflow-x: hidden; overflow-y: auto;
+  perspective: 1px; perspective-origin: 0 0;
+  background: #1b1035;
+}
+.par-far, .par-mid {
+  position: absolute; top: 0; left: 0; width: 100%;
+  transform-origin: 0 0;
+}
+.par-far {
+  height: 320px; transform: translateZ(-2px) scale(3);
+  background: radial-gradient(#fff 1px, transparent 1.6px) 0 0 / 28px 28px;
+}
+.par-mid {
+  height: 420px; transform: translateZ(-1px) scale(2);
+  background:
+    radial-gradient(ellipse 90px 50px at 25% 70%, #6b2a9e 98%, transparent),
+    radial-gradient(ellipse 120px 70px at 70% 76%, #8a3bc0 98%, transparent),
+    linear-gradient(transparent 80%, #5b1d8f 80%);
+}
+.par-front {
+  position: relative; height: 760px; padding: 24px; color: #fff;
+}
+.par-front h4, .par-front p { margin: 0 0 8px; }
+.par-2 { margin-top: 200px !important; }
+.par-3 { margin-top: 160px !important; font-weight: 700; }</code></pre></details>
+</article>
+<article class="card" id="c-gradient">
+<h3>Движущийся градиент и рамка</h3>
+<p class="keys">@property · conic-gradient · background-size</p>
+<p class="desc">@property учит CSS анимировать угол, и градиентная рамка начинает вращаться. Кнопка ниже переливается движением фона.</p>
+<div class="stage"><div class="gb">Вращающаяся рамка</div>
+<button class="flow">Переливается</button></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;gb&quot;&gt;Вращающаяся рамка&lt;/div&gt;
+&lt;button class=&quot;flow&quot;&gt;Переливается&lt;/button&gt;
+
+/* CSS */
+@property --ang {
+  syntax: &quot;&lt;angle&gt;&quot;; initial-value: 0deg; inherits: false;
+}
+.gb {
+  padding: 26px 22px; font-weight: 700; border-radius: 16px;
+  border: 4px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--ang), #972996, #19e6ff, #ffd400, #972996) border-box;
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { to { --ang: 360deg; } }
+
+.flow {
+  border: 0; color: #fff; font-weight: 700;
+  background: linear-gradient(90deg, #972996, #19e6ff, #ffd400, #972996);
+  background-size: 300% 100%;
+  animation: slide 5s linear infinite;
+}
+@keyframes slide { to { background-position: -300% 0; } }</code></pre></details>
+</article>
+<article class="card" id="c-loaders">
+<h3>Загрузчики</h3>
+<p class="keys">border · @keyframes · linear-gradient</p>
+<p class="desc">Кольцо, три точки, столбики и «скелетон» — серая заглушка, пока грузится содержимое.</p>
+<div class="stage"><div class="ring-load"></div>
+<div class="dots"><i></i><i></i><i></i></div>
+<div class="bars"><i></i><i></i><i></i><i></i></div>
+<div class="skel">
+  <div class="sk sk-a"></div>
+  <div class="sk sk-b"></div>
+  <div class="sk sk-c"></div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;ring-load&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;dots&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&quot;bars&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&quot;skel&quot;&gt;
+  &lt;div class=&quot;sk sk-a&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sk sk-b&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sk sk-c&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.ring-load {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 5px solid var(--line); border-top-color: var(--accent);
+  animation: turn .9s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.dots { display: flex; gap: 6px; }
+.dots i {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--accent);
+  animation: bounce 1s infinite ease-in-out;
+}
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 50% { transform: translateY(-14px); } }
+
+.bars { display: flex; gap: 4px; align-items: center; height: 44px; }
+.bars i {
+  width: 8px; height: 100%; background: var(--accent);
+  animation: eq 1s infinite ease-in-out;
+}
+.bars i:nth-child(2) { animation-delay: .15s; }
+.bars i:nth-child(3) { animation-delay: .3s; }
+.bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+.skel { width: 100%; max-width: 240px; display: grid; gap: 8px; }
+.sk {
+  height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, var(--line) 25%, var(--soft) 50%, var(--line) 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+}
+.sk-a { width: 60%; } .sk-c { width: 80%; }
+@keyframes shimmer { to { background-position: -200% 0; } }</code></pre></details>
+</article></div><h2 id="g3">Формы, фигуры и рисунки</h2><div class="grid"><article class="card" id="c-form">
+<h3>Форма с подсказками</h3>
+<p class="keys">input:valid · :invalid · :placeholder-shown · form:invalid</p>
+<p class="desc">Поле подсвечивается само: красное, пока почта неверная, зелёное, когда всё хорошо. Подпись «всплывает», кнопка отправки неактивна, пока форма не заполнена.</p>
+<div class="stage block"><form class="form">
+  <div class="fld">
+    <input id="f-mail" type="email" placeholder=" " required>
+    <label for="f-mail">Почта</label>
+    <small>Нужен адрес вида a@b.ru</small>
+  </div>
+  <div class="fld">
+    <input id="f-pass" type="password" placeholder=" " minlength="6" required>
+    <label for="f-pass">Пароль (от 6 знаков)</label>
+    <small>Слишком короткий</small>
+  </div>
+  <button type="submit">Отправить</button>
+</form></div>
+<details><summary>Показать код</summary><pre><code>&lt;form class=&quot;form&quot;&gt;
+  &lt;div class=&quot;fld&quot;&gt;
+    &lt;input id=&quot;f-mail&quot; type=&quot;email&quot; placeholder=&quot; &quot; required&gt;
+    &lt;label for=&quot;f-mail&quot;&gt;Почта&lt;/label&gt;
+    &lt;small&gt;Нужен адрес вида a@b.ru&lt;/small&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;fld&quot;&gt;
+    &lt;input id=&quot;f-pass&quot; type=&quot;password&quot; placeholder=&quot; &quot; minlength=&quot;6&quot; required&gt;
+    &lt;label for=&quot;f-pass&quot;&gt;Пароль (от 6 знаков)&lt;/label&gt;
+    &lt;small&gt;Слишком короткий&lt;/small&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;submit&quot;&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;
+
+/* CSS */
+.fld { position: relative; margin-bottom: 14px; }
+.fld input {
+  width: 100%; box-sizing: border-box; padding: 22px 14px 8px;
+  border: 2px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--text); font-size: 17px;
+  transition: border-color .2s;
+}
+.fld label {
+  position: absolute; left: 16px; top: 15px;
+  color: var(--muted); pointer-events: none; transition: .2s;
+}
+.fld input:focus + label,
+.fld input:not(:placeholder-shown) + label {
+  top: 4px; font-size: 12px; color: var(--accent);
+}
+.fld input:focus { outline: none; border-color: var(--accent); }
+.fld input:not(:placeholder-shown):valid { border-color: #1a9a55; }
+.fld input:not(:placeholder-shown):invalid { border-color: #d9363e; }
+.fld small { display: none; color: #d9363e; font-size: 13px; padding-left: 6px; }
+.fld input:not(:placeholder-shown):invalid ~ small { display: block; }
+.form:invalid button { opacity: .4; pointer-events: none; }</code></pre></details>
+</article>
+<article class="card" id="c-glass">
+<h3>Матовое стекло</h3>
+<p class="keys">backdrop-filter: blur()</p>
+<p class="desc">Карточка с размытием фона: сквозь неё видны плавающие цветные пятна, как через матовое стекло.</p>
+<div class="stage block"><div class="gl">
+  <i class="b1"></i><i class="b2"></i><i class="b3"></i>
+  <div class="gl-card">
+    <h4>Стекло</h4>
+    <p>Фон за карточкой размыт.</p>
+  </div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;gl&quot;&gt;
+  &lt;i class=&quot;b1&quot;&gt;&lt;/i&gt;&lt;i class=&quot;b2&quot;&gt;&lt;/i&gt;&lt;i class=&quot;b3&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;gl-card&quot;&gt;
+    &lt;h4&gt;Стекло&lt;/h4&gt;
+    &lt;p&gt;Фон за карточкой размыт.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.gl {
+  position: relative; overflow: hidden; width: 100%; height: 230px;
+  background: #1b1035; border-radius: 14px;
+}
+.gl i {
+  position: absolute; width: 110px; height: 110px; border-radius: 50%;
+  animation: float 7s ease-in-out infinite alternate;
+}
+.b1 { background: #ff4fa3; left: 12%; top: 10%; }
+.b2 { background: #19e6ff; right: 14%; top: 40%; animation-delay: -2s; }
+.b3 { background: #ffd400; left: 40%; bottom: 4%; animation-delay: -4s; }
+@keyframes float { to { transform: translate(40px, -30px) scale(1.2); } }
+.gl-card {
+  position: absolute; inset: 36px 34px; padding: 18px; color: #fff;
+  background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .4); border-radius: 18px;
+}
+.gl-card h4, .gl-card p { margin: 0 0 6px; }</code></pre></details>
+</article>
+<article class="card" id="c-conic">
+<h3>Диаграммы и счётчик</h3>
+<p class="keys">conic-gradient · @property · counter()</p>
+<p class="desc">Круговая диаграмма — один градиент. Кольцо считает проценты: @property позволяет анимировать число, а counter() выводит его текстом.</p>
+<div class="stage"><div class="pie"></div>
+<div class="ring-box"></div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;pie&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ring-box&quot;&gt;&lt;/div&gt;
+
+/* CSS */
+.pie {
+  width: 130px; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(#972996 0 45%, #19e6ff 0 72%, #ffd400 0 100%);
+}
+@property --p { syntax: &quot;&lt;integer&gt;&quot;; initial-value: 0; inherits: true; }
+.ring-box {
+  --p: 72; position: relative; width: 130px; aspect-ratio: 1;
+  display: grid; place-items: center;
+  animation: fill 3s ease-in-out infinite alternate;
+}
+.ring-box::before {
+  content: &quot;&quot;; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent 64%, #000 65%);
+          mask: radial-gradient(farthest-side, transparent 64%, #000 65%);
+}
+.ring-box::after {
+  counter-reset: n var(--p); content: counter(n) &quot;%&quot;;
+  font-size: 28px; font-weight: 700;
+}
+@keyframes fill { from { --p: 0; } }</code></pre></details>
+</article>
+<article class="card" id="c-clip">
+<h3>Фигуры из прямоугольников</h3>
+<p class="keys">clip-path: polygon()</p>
+<p class="desc">Любой блок можно «обрезать» по многоугольнику. Ромб при наведении превращается в квадрат: у обоих по 4 точки, поэтому переход плавный.</p>
+<div class="stage"><div class="shape star"></div>
+<div class="shape tri"></div>
+<div class="shape hex"></div>
+<div class="shape arrow"></div>
+<div class="shape morph"></div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;shape star&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;shape tri&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;shape hex&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;shape arrow&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;shape morph&quot;&gt;&lt;/div&gt;
+
+/* CSS */
+.shape {
+  width: 78px; height: 78px;
+  background: linear-gradient(135deg, #972996, #19e6ff);
+}
+.star {
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+                     50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.hex { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.arrow {
+  clip-path: polygon(0 25%, 55% 25%, 55% 0, 100% 50%, 55% 100%, 55% 75%, 0 75%);
+}
+.morph {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: clip-path .5s;
+}
+.morph:hover { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }</code></pre></details>
+</article>
+<article class="card" id="c-scene">
+<h3>Рисунок из div</h3>
+<p class="keys">border · box-shadow · ::before · ::after</p>
+<p class="desc">Домик, солнце и облако, нарисованные одними блоками. Крыша — это треугольник из толстых границ, второе окно — тень первого.</p>
+<div class="stage block"><div class="scene">
+  <div class="sun"></div>
+  <div class="cloud"></div>
+  <div class="ground"></div>
+  <div class="house"><div class="win"></div></div>
+</div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;scene&quot;&gt;
+  &lt;div class=&quot;sun&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;cloud&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ground&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;house&quot;&gt;&lt;div class=&quot;win&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.scene {
+  position: relative; width: 100%; max-width: 340px; height: 210px;
+  overflow: hidden; border-radius: 14px;
+  background: linear-gradient(#8fdcff, #eafaff);
+}
+.sun {
+  position: absolute; top: 18px; right: 26px; width: 48px; height: 48px;
+  border-radius: 50%; background: #ffd400;
+  box-shadow: 0 0 0 8px #ffe55c88, 0 0 0 18px #ffe55c44;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow { to { transform: scale(1.12); } }
+.cloud {
+  position: absolute; top: 34px; left: -80px; width: 64px; height: 22px;
+  background: #fff; border-radius: 22px; animation: drift 16s linear infinite;
+}
+.cloud::before {
+  content: &quot;&quot;; position: absolute; left: 14px; top: -14px;
+  width: 30px; height: 30px; border-radius: 50%; background: #fff;
+}
+@keyframes drift { to { transform: translateX(480px); } }
+.ground { position: absolute; inset: auto 0 0; height: 52px; background: #6cc070; }
+.house {
+  position: absolute; left: 50%; bottom: 38px; margin-left: -60px;
+  width: 120px; height: 82px; background: #e8b88a;
+}
+.house::before {              /* крыша */
+  content: &quot;&quot;; position: absolute; left: -14px; top: -48px;
+  border-left: 74px solid transparent; border-right: 74px solid transparent;
+  border-bottom: 50px solid #b5442f;
+}
+.house::after {               /* дверь */
+  content: &quot;&quot;; position: absolute; left: 46px; bottom: 0;
+  width: 28px; height: 48px; background: #7a4a2a; border-radius: 14px 14px 0 0;
+}
+.win {                        /* окно + второе окно тенью */
+  position: absolute; left: 12px; top: 16px; width: 24px; height: 24px;
+  background: #bfe9ff; box-shadow: 72px 0 0 #bfe9ff;
+}</code></pre></details>
+</article>
+<article class="card" id="c-filters">
+<h3>Фильтры картинки</h3>
+<p class="keys">filter · transition</p>
+<p class="desc">Одна и та же «картинка» с разными фильтрами. При наведении фильтр снимается. Так делают галереи и превью.</p>
+<div class="stage"><div class="pic p-gray"></div>
+<div class="pic p-sepia"></div>
+<div class="pic p-hue"></div>
+<div class="pic p-inv"></div></div>
+<details><summary>Показать код</summary><pre><code>&lt;div class=&quot;pic p-gray&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;pic p-sepia&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;pic p-hue&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;pic p-inv&quot;&gt;&lt;/div&gt;
+
+/* CSS */
+.pic {
+  width: 74px; height: 74px; border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 30%, #ffd400 0 16%, transparent 17%),
+    linear-gradient(160deg, #19e6ff, #972996);
+  transition: filter .4s;
+}
+.p-gray  { filter: grayscale(1); }
+.p-sepia { filter: sepia(1); }
+.p-hue   { filter: hue-rotate(110deg) saturate(1.4); }
+.p-inv   { filter: invert(1); }
+.pic:hover { filter: none; }</code></pre></details>
+</article></div>
+<footer>Страница целиком написана на HTML и CSS. Исходник: «Просмотр кода страницы».</footer>
+</main></body></html>

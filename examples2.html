@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<!-- Галерея примеров: @keyframes (анимации) и @media (условия для CSS).
+     Каждый пример живой. Нажмите «Показать код», чтобы увидеть HTML и CSS.
+     Класс каждого примера начинается с его номера (a1-, p3-, m5-), поэтому примеры не мешают друг другу. -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Примеры: @keyframes и @media</title>
+  <style>
+:root { --ink:#262a33; --muted:#6b7280; --line:#e4dfe8; --bg:#f7f5f9; --card:#ffffff; --accent:#972996; --accent-dark:#7a1f79; --tint:#f3e6f3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+.toolbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 20px; background: var(--accent-dark); color: #fff; }
+.toolbar b { font-variant-numeric: tabular-nums; }
+.toolbar button { background: #fff; color: var(--accent-dark); border: none; border-radius: 8px; padding: 8px 14px; font-weight: bold; cursor: pointer; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; }
+header.hero { padding: 36px 0 12px; }
+header.hero h1 { margin: 0 0 8px; font-size: 38px; }
+header.hero p { margin: 0; color: var(--muted); max-width: 800px; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
+.nav a { padding: 8px 16px; background: var(--tint); color: var(--accent-dark); border-radius: 999px; text-decoration: none; font-weight: bold; }
+.nav a:hover { background: var(--accent); color: #fff; }
+.note { margin: 16px 0; padding: 14px 18px; background: #fff7e0; border: 1px solid #f0dc9a; border-radius: 10px; }
+.motion-banner { display: none; margin: 16px 0; padding: 14px 18px; background: #e8f4ff; border: 1px solid #b6d8f5; border-radius: 10px; }
+section.group { margin-top: 36px; scroll-margin-top: 70px; }
+section.group > h2 { margin: 0 0 4px; font-size: 28px; }
+section.group > p.lead { margin: 0 0 16px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 20px; }
+.card .desc { margin: 0; color: var(--muted); font-size: 15px; }
+.stage { height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow: hidden; background: #f6f3f8; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.stage.bleed { padding: 0; }
+.stage.dark { background: #14121f; }
+.stage.col { align-items: stretch; justify-content: center; gap: 4px; }
+.stage.pad-top { padding-top: 20px; }
+.tip { margin: 0; font-size: 14px; color: #8a5a00; }
+.m-line { margin: 4px 0; font-size: 18px; }
+.yes { color: #1a7f4b; font-weight: bold; }
+.no { color: #8a8a99; }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.mini { background: var(--tint); color: var(--accent-dark); border: none; border-radius: 8px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+.mini:hover { background: var(--accent); color: #fff; }
+details summary { cursor: pointer; font-weight: bold; color: var(--accent-dark); }
+.code-label { margin-top: 8px; font-size: 12px; font-weight: bold; color: var(--muted); }
+pre { margin: 4px 0 0; padding: 12px; background: #2a002a; color: #f3e6f3; border-radius: 10px; font-size: 13px; line-height: 1.45; overflow-x: auto; }
+footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: center; }
+body.paused .stage * { animation-play-state: paused !important; }
+
+/* ============ СТИЛИ ПРИМЕРОВ (то же самое, что в блоках «Показать код») ============ */
+/* a1: Появление снизу */
+@keyframes a1-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.a1-box {
+  padding: 14px 28px;
+  background: #972996;
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 24px;
+  animation: a1-rise 0.8s ease-out;
+}
+
+/* a2: Пульс сердца */
+@keyframes a2-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.25); }
+}
+.a2-heart {
+  font-size: 64px;
+  color: #e0245e;
+  animation: a2-pulse 0.7s ease-in-out infinite alternate;
+}
+
+/* a3: Тряска кнопки */
+@keyframes a3-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-12px); }
+  75% { transform: translateX(12px); }
+}
+.a3-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #d9374f;
+  color: #ffffff;
+  font-size: 22px;
+  animation: a3-shake 0.4s ease-in-out 2;
+}
+
+/* a4: Подпрыгивающий мячик */
+@keyframes a4-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-60px); }
+}
+.a4-ball {
+  width: 44px;
+  height: 44px;
+  margin-top: 60px;
+  border-radius: 50%;
+  background: #972996;
+  animation: a4-bounce 0.9s ease-in-out infinite;
+}
+
+/* a5: Крутилка загрузки */
+@keyframes a5-spin {
+  to { transform: rotate(360deg); }
+}
+.a5-spin {
+  width: 52px;
+  height: 52px;
+  border: 6px solid #e6d3e6;
+  border-top-color: #972996;
+  border-radius: 50%;
+  animation: a5-spin 1s linear infinite;
+}
+
+/* a6: Маятник */
+@keyframes a6-swing {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(35deg); }
+}
+.a6-rod {
+  position: relative;
+  width: 6px;
+  height: 90px;
+  background: #7a1f79;
+  transform-origin: top center;
+  animation: a6-swing 1.2s ease-in-out infinite alternate;
+}
+.a6-bob {
+  position: absolute;
+  left: -15px;
+  bottom: -30px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #972996;
+}
+
+/* a7: Бегущая строка */
+.a7-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.a7-text {
+  display: inline-block;
+  padding-left: 100%;
+  white-space: nowrap;
+  font-size: 26px;
+  animation: a7-run 9s linear infinite;
+}
+@keyframes a7-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* a8: Полоса загрузки */
+.a8-bar {
+  width: 85%;
+  height: 22px;
+  background: #e6d3e6;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.a8-fill {
+  height: 100%;
+  background: #972996;
+  transform-origin: left;
+  animation: a8-load 3s ease-in-out infinite;
+}
+@keyframes a8-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* a9: Три точки с задержкой */
+.a9-dots {
+  display: flex;
+  gap: 10px;
+}
+.a9-dots span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #972996;
+  animation: a9-blink 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+@keyframes a9-blink {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* a10: Печатная машинка */
+.a10-text {
+  font-family: monospace;
+  font-size: 28px;
+  width: 12ch;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #972996;
+  animation: a10-type 3s steps(12) infinite alternate,
+             a10-caret 0.7s step-end infinite;
+}
+@keyframes a10-type {
+  from { width: 0; }
+  to { width: 12ch; }
+}
+@keyframes a10-caret {
+  50% { border-color: transparent; }
+}
+
+/* a11: Смена цвета */
+.a11-box {
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  animation: a11-colors 4s linear infinite;
+}
+@keyframes a11-colors {
+  0%, 100% { background: #ff2bd6; }
+  33% { background: #19e6ff; }
+  66% { background: #ffd21f; }
+}
+
+/* a12: Движущийся градиент */
+.a12-box {
+  padding: 22px 36px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #972996, #19a8e6, #972996);
+  background-size: 200% 100%;
+  animation: a12-flow 3s linear infinite;
+}
+@keyframes a12-flow {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* a13: Парящее облако */
+.a13-cloud {
+  font-size: 80px;
+  color: #b95fb8;
+  animation: a13-float 3s ease-in-out infinite alternate;
+}
+@keyframes a13-float {
+  from { transform: translateY(-14px); }
+  to { transform: translateY(14px); }
+}
+
+/* a14: Мерцание звёзд */
+.a14-sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #14121f;
+}
+.a14-sky span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: a14-twinkle 2s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes a14-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* a15: Круги на воде */
+.a15-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.a15-dot, .a15-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.a15-dot { background: #972996; }
+.a15-ring {
+  border: 3px solid #972996;
+  animation: a15-ripple 1.8s ease-out infinite;
+}
+.a15-late { animation-delay: 0.9s; }
+@keyframes a15-ripple {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.4); opacity: 0; }
+}
+
+/* a16: Блик на кнопке */
+.a16-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 44px;
+  border: none;
+  border-radius: 12px;
+  background: #972996;
+  color: #ffffff;
+  font-size: 24px;
+}
+.a16-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.45);
+  animation: a16-shine 2.2s ease-in-out infinite;
+}
+@keyframes a16-shine {
+  from { transform: translateX(-80px) skewX(-20deg); }
+  60%, to { transform: translateX(260px) skewX(-20deg); }
+}
+
+/* a17: Эквалайзер */
+.a17-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+}
+.a17-eq span {
+  width: 14px;
+  height: 100%;
+  background: #972996;
+  border-radius: 4px;
+  transform-origin: bottom;
+  animation: a17-bar 0.8s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes a17-bar {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+/* a18: Неоновое свечение */
+.a18-neon {
+  padding: 14px 40px;
+  border: 2px solid #19e6ff;
+  border-radius: 12px;
+  background: #14121f;
+  color: #ffffff;
+  font-size: 26px;
+  animation: a18-glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes a18-glow {
+  from { box-shadow: 0 0 6px #19e6ff; }
+  to { box-shadow: 0 0 26px #19e6ff; }
+}
+
+/* p1: timing-function: гонка */
+.p1-row { display: flex; align-items: center; gap: 10px; }
+.p1-row span { width: 70px; font-size: 14px; }
+.p1-track { position: relative; flex: 1; height: 24px; }
+.p1-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p1-run 3s infinite alternate;
+}
+@keyframes p1-run {
+  from { left: 0; }
+  to { left: calc(100% - 22px); }
+}
+.p1-linear { animation-timing-function: linear; }
+.p1-ease { animation-timing-function: ease; }
+.p1-ease-in { animation-timing-function: ease-in; }
+.p1-ease-out { animation-timing-function: ease-out; }
+.p1-steps { animation-timing-function: steps(5); }
+
+/* p2: direction: направление */
+.p2-row { display: flex; align-items: center; gap: 10px; }
+.p2-row span { width: 120px; font-size: 14px; }
+.p2-track { position: relative; flex: 1; height: 24px; }
+.p2-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p2-run 2s linear infinite;
+}
+@keyframes p2-run {
+  from { left: 0; }
+  to { left: calc(100% - 22px); }
+}
+.p2-reverse { animation-direction: reverse; }
+.p2-alternate { animation-direction: alternate; }
+.p2-alternate-reverse { animation-direction: alternate-reverse; }
+
+/* p3: fill-mode: что после конца */
+.p3-row { display: flex; align-items: center; gap: 10px; }
+.p3-row span { width: 80px; font-size: 14px; }
+.p3-track { position: relative; flex: 1; height: 24px; }
+.p3-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p3-run 1.5s ease-in-out;
+}
+@keyframes p3-run {
+  from { left: 0; }
+  to { left: calc(100% - 22px); }
+}
+.p3-forwards { animation-fill-mode: forwards; }
+
+/* p4: delay и both: по очереди */
+.p4 { display: flex; gap: 12px; }
+.p4 div {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #972996;
+  color: #ffffff;
+  font-size: 26px;
+  animation: p4-pop 0.5s ease-out both;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+@keyframes p4-pop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* p5: play-state: пауза по наведению */
+.p5-spin {
+  width: 64px;
+  height: 64px;
+  border: 8px solid #e6d3e6;
+  border-top-color: #972996;
+  border-radius: 50%;
+  animation: p5-spin 1.2s linear infinite;
+}
+.p5-spin:hover {
+  animation-play-state: paused;
+}
+@keyframes p5-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* p6: iteration-count: число повторов */
+.p6 { display: flex; gap: 40px; align-items: flex-end; }
+.p6 div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.p6 span { font-size: 14px; }
+.p6-ball {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p6-bounce 0.6s ease-in-out;
+}
+@keyframes p6-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-50px); }
+}
+.p6-one { animation-iteration-count: 1; }
+.p6-three { animation-iteration-count: 3; }
+.p6-inf { animation-iteration-count: infinite; }
+
+/* m1: Телефон, планшет или компьютер */
+.m1-tablet, .m1-phone { display: none; }
+
+@media (max-width: 1000px) {
+  .m1-pc { display: none; }
+  .m1-tablet { display: inline; }
+}
+@media (max-width: 600px) {
+  .m1-tablet { display: none; }
+  .m1-phone { display: inline; }
+}
+
+/* m2: Колонки: 4, 2 или 1 */
+.m2-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.m2-grid div {
+  padding: 10px;
+  background: #972996;
+  color: #ffffff;
+  border-radius: 8px;
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .m2-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .m2-grid { grid-template-columns: 1fr; }
+}
+
+/* m3: Меню: в ряд или в столбик */
+.m3-menu {
+  display: flex;
+  gap: 8px;
+}
+.m3-menu a {
+  padding: 8px 16px;
+  background: #f3e6f3;
+  color: #7a1f79;
+  border-radius: 8px;
+  text-decoration: none;
+}
+@media (max-width: 800px) {
+  .m3-menu { flex-direction: column; }
+}
+
+/* m4: Размер заголовка */
+.m4-title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .m4-title { font-size: 28px; }
+}
+@media (max-width: 600px) {
+  .m4-title { font-size: 20px; }
+}
+
+/* m5: Ориентация экрана */
+.m5-on { display: none; }
+
+@media (orientation: landscape) {
+  .m5-on { display: inline; }
+  .m5-off { display: none; }
+}
+
+/* m6: Тёмная тема системы */
+.m6-card {
+  padding: 14px 28px;
+  border: 2px solid #972996;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 22px;
+}
+.m6-dark { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .m6-card { background: #222222; color: #ffffff; }
+  .m6-light { display: none; }
+  .m6-dark { display: inline; }
+}
+
+/* m7: Мышь или палец */
+.m7-mouse-on, .m7-touch-on { display: none; }
+
+@media (hover: hover) {
+  .m7-mouse-on { display: inline; }
+  .m7-mouse-off { display: none; }
+}
+@media (pointer: coarse) {
+  .m7-touch-on { display: inline; }
+  .m7-touch-off { display: none; }
+}
+
+/* m8: Диапазон: только планшеты */
+.m8-on { display: none; }
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  .m8-on { display: inline; }
+  .m8-off { display: none; }
+}
+
+/* m9: «Или»: запятая */
+.m9-on { display: none; }
+
+@media (max-width: 600px), (orientation: portrait) {
+  .m9-on { display: inline; }
+  .m9-off { display: none; }
+}
+
+/* m10: Высота окна */
+.m10-on { display: none; }
+
+@media (max-height: 600px) {
+  .m10-on { display: inline; }
+  .m10-off { display: none; }
+}
+
+/* m11: Плотность пикселей */
+.m11-on { display: none; }
+
+@media (min-resolution: 2dppx) {
+  .m11-on { display: inline; }
+  .m11-off { display: none; }
+}
+
+/* m12: Печать страницы */
+.m12-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #972996;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media print {
+  .toolbar, .nav, .stage, button { display: none; }
+  body { background: #ffffff; }
+}
+
+/* m13: Уменьшение движения */
+.m13-on { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .m13-on { display: inline; }
+  .m13-off { display: none; }
+}
+  </style>
+</head>
+<body>
+<div class="toolbar">
+  <div>Размер окна: <b id="w"></b></div>
+  <button id="pause" type="button">⏸ Пауза</button>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>@keyframes и @media в примерах</h1>
+    <p>Живые примеры с кодом. В первых двух разделах всё движется, в третьем страница реагирует на размер окна и настройки устройства.</p>
+    <nav class="nav">
+      <a href="#anim">Анимации: @keyframes</a>
+      <a href="#props">Свойства animation</a>
+      <a href="#media">Условия: @media</a>
+    </nav>
+  </header>
+
+  <div class="note"><b>Как смотреть.</b> Для @media меняйте ширину окна браузера и следите за значением вверху. Для анимаций: кнопка «↻ Повторить» запускает пример заново, а «⏸ Пауза» останавливает все.</div>
+  <div class="motion-banner" id="motion"><b>У вас включено «уменьшить движение».</b> Поэтому анимации на этой странице выключены. Это пример @media (prefers-reduced-motion) в действии.</div>
+
+  <section class="group" id="anim">
+<h2>Анимации: @keyframes</h2>
+<p class="lead">18 готовых сценариев. Берите код и меняйте цвета, время и размеры.</p>
+<div class="grid">
+<article class="card" id="a1">
+  <h3>Появление снизу</h3>
+  <p class="desc">Элемент плавно выезжает и становится видимым. Самая частая анимация на сайтах.</p>
+  <div class="stage"><div class="a1-box">Привет!</div></div>
+  
+  <div class="row-btns"><button class="mini" data-replay>↻ Повторить</button><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a1-box"&gt;Привет!&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>@keyframes a1-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.a1-box {
+  padding: 14px 28px;
+  background: #972996;
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 24px;
+  animation: a1-rise 0.8s ease-out;
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a2">
+  <h3>Пульс сердца</h3>
+  <p class="desc">Увеличение и возврат: infinite alternate делает анимацию «туда и обратно» без конца.</p>
+  <div class="stage"><div class="a2-heart">♥</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a2-heart"&gt;♥&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>@keyframes a2-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.25); }
+}
+.a2-heart {
+  font-size: 64px;
+  color: #e0245e;
+  animation: a2-pulse 0.7s ease-in-out infinite alternate;
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a3">
+  <h3>Тряска кнопки</h3>
+  <p class="desc">Сдвиг влево и вправо. Две итерации: анимация сама останавливается.</p>
+  <div class="stage"><button class="a3-btn">Неверно!</button></div>
+  
+  <div class="row-btns"><button class="mini" data-replay>↻ Повторить</button><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;button class="a3-btn"&gt;Неверно!&lt;/button&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>@keyframes a3-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-12px); }
+  75% { transform: translateX(12px); }
+}
+.a3-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #d9374f;
+  color: #ffffff;
+  font-size: 22px;
+  animation: a3-shake 0.4s ease-in-out 2;
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a4">
+  <h3>Подпрыгивающий мячик</h3>
+  <p class="desc">В середине сценария (50%) мячик в самой высокой точке, в начале и в конце на земле.</p>
+  <div class="stage"><div class="a4-ball"></div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a4-ball"&gt;&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>@keyframes a4-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-60px); }
+}
+.a4-ball {
+  width: 44px;
+  height: 44px;
+  margin-top: 60px;
+  border-radius: 50%;
+  background: #972996;
+  animation: a4-bounce 0.9s ease-in-out infinite;
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a5">
+  <h3>Крутилка загрузки</h3>
+  <p class="desc">Только кадр «до»: начало берётся из обычного состояния. linear: вращение с постоянной скоростью.</p>
+  <div class="stage"><div class="a5-spin"></div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a5-spin"&gt;&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>@keyframes a5-spin {
+  to { transform: rotate(360deg); }
+}
+.a5-spin {
+  width: 52px;
+  height: 52px;
+  border: 6px solid #e6d3e6;
+  border-top-color: #972996;
+  border-radius: 50%;
+  animation: a5-spin 1s linear infinite;
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a6">
+  <h3>Маятник</h3>
+  <p class="desc">transform-origin задаёт точку, вокруг которой поворачивается элемент.</p>
+  <div class="stage"><div class="a6-rod"><div class="a6-bob"></div></div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a6-rod"&gt;&lt;div class="a6-bob"&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>@keyframes a6-swing {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(35deg); }
+}
+.a6-rod {
+  position: relative;
+  width: 6px;
+  height: 90px;
+  background: #7a1f79;
+  transform-origin: top center;
+  animation: a6-swing 1.2s ease-in-out infinite alternate;
+}
+.a6-bob {
+  position: absolute;
+  left: -15px;
+  bottom: -30px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #972996;
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a7">
+  <h3>Бегущая строка</h3>
+  <p class="desc">Блок с text сдвигается влево на всю свою ширину. padding-left: 100% ставит текст за правый край.</p>
+  <div class="stage"><div class="a7-wrap">
+  <div class="a7-text">Внимание! Сегодня урок про анимации. Не опаздывайте!</div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a7-wrap"&gt;
+  &lt;div class="a7-text"&gt;Внимание! Сегодня урок про анимации. Не опаздывайте!&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a7-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.a7-text {
+  display: inline-block;
+  padding-left: 100%;
+  white-space: nowrap;
+  font-size: 26px;
+  animation: a7-run 9s linear infinite;
+}
+@keyframes a7-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a8">
+  <h3>Полоса загрузки</h3>
+  <p class="desc">Лучше растягивать через scaleX, чем менять width: так анимация идёт плавнее.</p>
+  <div class="stage"><div class="a8-bar"><div class="a8-fill"></div></div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a8-bar"&gt;&lt;div class="a8-fill"&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a8-bar {
+  width: 85%;
+  height: 22px;
+  background: #e6d3e6;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.a8-fill {
+  height: 100%;
+  background: #972996;
+  transform-origin: left;
+  animation: a8-load 3s ease-in-out infinite;
+}
+@keyframes a8-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a9">
+  <h3>Три точки с задержкой</h3>
+  <p class="desc">Один сценарий, а у каждой точки своя задержка: calc(var(--i) * 0.2s). Переменные из прошлого урока!</p>
+  <div class="stage"><div class="a9-dots">
+  <span style="--i: 0"></span>
+  <span style="--i: 1"></span>
+  <span style="--i: 2"></span>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a9-dots"&gt;
+  &lt;span style="--i: 0"&gt;&lt;/span&gt;
+  &lt;span style="--i: 1"&gt;&lt;/span&gt;
+  &lt;span style="--i: 2"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a9-dots {
+  display: flex;
+  gap: 10px;
+}
+.a9-dots span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #972996;
+  animation: a9-blink 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+@keyframes a9-blink {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a10">
+  <h3>Печатная машинка</h3>
+  <p class="desc">steps(12): ширина растёт ровно по 12 шагов, по одному символу. Шрифт моноширинный, ширина в ch.</p>
+  <div class="stage"><div class="a10-text">Привет, мир!</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a10-text"&gt;Привет, мир!&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a10-text {
+  font-family: monospace;
+  font-size: 28px;
+  width: 12ch;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #972996;
+  animation: a10-type 3s steps(12) infinite alternate,
+             a10-caret 0.7s step-end infinite;
+}
+@keyframes a10-type {
+  from { width: 0; }
+  to { width: 12ch; }
+}
+@keyframes a10-caret {
+  50% { border-color: transparent; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a11">
+  <h3>Смена цвета</h3>
+  <p class="desc">Через запятую можно записать несколько процентов подряд. Цвета плавно перетекают.</p>
+  <div class="stage"><div class="a11-box"></div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a11-box"&gt;&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a11-box {
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  animation: a11-colors 4s linear infinite;
+}
+@keyframes a11-colors {
+  0%, 100% { background: #ff2bd6; }
+  33% { background: #19e6ff; }
+  66% { background: #ffd21f; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a12">
+  <h3>Движущийся градиент</h3>
+  <p class="desc">Фон вдвое шире блока и сдвигается. Первый и последний цвета одинаковые, поэтому шов не виден.</p>
+  <div class="stage"><div class="a12-box">Градиент</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a12-box"&gt;Градиент&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a12-box {
+  padding: 22px 36px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #972996, #19a8e6, #972996);
+  background-size: 200% 100%;
+  animation: a12-flow 3s linear infinite;
+}
+@keyframes a12-flow {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a13">
+  <h3>Парящее облако</h3>
+  <p class="desc">Плавный подъём и спуск туда и обратно. Подходит для декоративных элементов.</p>
+  <div class="stage"><div class="a13-cloud">☁</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a13-cloud"&gt;☁&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a13-cloud {
+  font-size: 80px;
+  color: #b95fb8;
+  animation: a13-float 3s ease-in-out infinite alternate;
+}
+@keyframes a13-float {
+  from { transform: translateY(-14px); }
+  to { transform: translateY(14px); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a14">
+  <h3>Мерцание звёзд</h3>
+  <p class="desc">У каждой звезды свой animation-delay. Положение и задержка заданы прямо в разметке.</p>
+  <div class="stage bleed"><div class="a14-sky">
+  <span style="left: 10%; top: 20%; --d: 0s"></span>
+  <span style="left: 30%; top: 60%; --d: 0.6s"></span>
+  <span style="left: 50%; top: 25%; --d: 1.1s"></span>
+  <span style="left: 68%; top: 70%; --d: 0.3s"></span>
+  <span style="left: 85%; top: 35%; --d: 0.9s"></span>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a14-sky"&gt;
+  &lt;span style="left: 10%; top: 20%; --d: 0s"&gt;&lt;/span&gt;
+  &lt;span style="left: 30%; top: 60%; --d: 0.6s"&gt;&lt;/span&gt;
+  &lt;span style="left: 50%; top: 25%; --d: 1.1s"&gt;&lt;/span&gt;
+  &lt;span style="left: 68%; top: 70%; --d: 0.3s"&gt;&lt;/span&gt;
+  &lt;span style="left: 85%; top: 35%; --d: 0.9s"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a14-sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #14121f;
+}
+.a14-sky span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: a14-twinkle 2s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes a14-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a15">
+  <h3>Круги на воде</h3>
+  <p class="desc">Два кольца с разной задержкой: увеличиваются и исчезают.</p>
+  <div class="stage"><div class="a15-wrap">
+  <div class="a15-dot"></div>
+  <div class="a15-ring"></div>
+  <div class="a15-ring a15-late"></div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a15-wrap"&gt;
+  &lt;div class="a15-dot"&gt;&lt;/div&gt;
+  &lt;div class="a15-ring"&gt;&lt;/div&gt;
+  &lt;div class="a15-ring a15-late"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a15-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.a15-dot, .a15-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.a15-dot { background: #972996; }
+.a15-ring {
+  border: 3px solid #972996;
+  animation: a15-ripple 1.8s ease-out infinite;
+}
+.a15-late { animation-delay: 0.9s; }
+@keyframes a15-ripple {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.4); opacity: 0; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a16">
+  <h3>Блик на кнопке</h3>
+  <p class="desc">Светлая полоса пробегает по кнопке. У кнопки overflow: hidden, чтобы блик не вылезал.</p>
+  <div class="stage"><button class="a16-btn">Играть<span class="a16-shine"></span></button></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;button class="a16-btn"&gt;Играть&lt;span class="a16-shine"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a16-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 44px;
+  border: none;
+  border-radius: 12px;
+  background: #972996;
+  color: #ffffff;
+  font-size: 24px;
+}
+.a16-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.45);
+  animation: a16-shine 2.2s ease-in-out infinite;
+}
+@keyframes a16-shine {
+  from { transform: translateX(-80px) skewX(-20deg); }
+  60%, to { transform: translateX(260px) skewX(-20deg); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a17">
+  <h3>Эквалайзер</h3>
+  <p class="desc">Пять столбиков, один сценарий, разные задержки. scaleY с точкой опоры внизу.</p>
+  <div class="stage"><div class="a17-eq">
+  <span style="--d: 0s"></span>
+  <span style="--d: 0.2s"></span>
+  <span style="--d: 0.4s"></span>
+  <span style="--d: 0.1s"></span>
+  <span style="--d: 0.3s"></span>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a17-eq"&gt;
+  &lt;span style="--d: 0s"&gt;&lt;/span&gt;
+  &lt;span style="--d: 0.2s"&gt;&lt;/span&gt;
+  &lt;span style="--d: 0.4s"&gt;&lt;/span&gt;
+  &lt;span style="--d: 0.1s"&gt;&lt;/span&gt;
+  &lt;span style="--d: 0.3s"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a17-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+}
+.a17-eq span {
+  width: 14px;
+  height: 100%;
+  background: #972996;
+  border-radius: 4px;
+  transform-origin: bottom;
+  animation: a17-bar 0.8s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes a17-bar {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="a18">
+  <h3>Неоновое свечение</h3>
+  <p class="desc">Анимация box-shadow: свечение растёт и затухает. Медленно: не чаще трёх раз в секунду!</p>
+  <div class="stage dark"><div class="a18-neon">Играть</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="a18-neon"&gt;Играть&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.a18-neon {
+  padding: 14px 40px;
+  border: 2px solid #19e6ff;
+  border-radius: 12px;
+  background: #14121f;
+  color: #ffffff;
+  font-size: 26px;
+  animation: a18-glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes a18-glow {
+  from { box-shadow: 0 0 6px #19e6ff; }
+  to { box-shadow: 0 0 26px #19e6ff; }
+}</code></pre>
+  </details>
+</article>
+</div>
+</section>
+  <section class="group" id="props">
+<h2>Свойства animation</h2>
+<p class="lead">Как менять характер анимации: скорость, направление, задержку, число повторов и что будет после конца.</p>
+<div class="grid">
+<article class="card" id="p1">
+  <h3>timing-function: гонка</h3>
+  <p class="desc">Один путь, одно время, а характер движения разный. steps(5) двигает рывками.</p>
+  <div class="stage col"><div class="p1">
+  <div class="p1-row"><span>linear</span><div class="p1-track"><i class="p1-ball p1-linear"></i></div></div>
+  <div class="p1-row"><span>ease</span><div class="p1-track"><i class="p1-ball p1-ease"></i></div></div>
+  <div class="p1-row"><span>ease-in</span><div class="p1-track"><i class="p1-ball p1-ease-in"></i></div></div>
+  <div class="p1-row"><span>ease-out</span><div class="p1-track"><i class="p1-ball p1-ease-out"></i></div></div>
+  <div class="p1-row"><span>steps</span><div class="p1-track"><i class="p1-ball p1-steps"></i></div></div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="p1"&gt;
+  &lt;div class="p1-row"&gt;&lt;span&gt;linear&lt;/span&gt;&lt;div class="p1-track"&gt;&lt;i class="p1-ball p1-linear"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p1-row"&gt;&lt;span&gt;ease&lt;/span&gt;&lt;div class="p1-track"&gt;&lt;i class="p1-ball p1-ease"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p1-row"&gt;&lt;span&gt;ease-in&lt;/span&gt;&lt;div class="p1-track"&gt;&lt;i class="p1-ball p1-ease-in"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p1-row"&gt;&lt;span&gt;ease-out&lt;/span&gt;&lt;div class="p1-track"&gt;&lt;i class="p1-ball p1-ease-out"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p1-row"&gt;&lt;span&gt;steps&lt;/span&gt;&lt;div class="p1-track"&gt;&lt;i class="p1-ball p1-steps"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.p1-row { display: flex; align-items: center; gap: 10px; }
+.p1-row span { width: 70px; font-size: 14px; }
+.p1-track { position: relative; flex: 1; height: 24px; }
+.p1-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p1-run 3s infinite alternate;
+}
+@keyframes p1-run {
+  from { left: 0; }
+  to { left: calc(100% - 22px); }
+}
+.p1-linear { animation-timing-function: linear; }
+.p1-ease { animation-timing-function: ease; }
+.p1-ease-in { animation-timing-function: ease-in; }
+.p1-ease-out { animation-timing-function: ease-out; }
+.p1-steps { animation-timing-function: steps(5); }</code></pre>
+  </details>
+</article>
+<article class="card" id="p2">
+  <h3>direction: направление</h3>
+  <p class="desc">normal идёт вперёд, reverse назад, alternate туда и обратно, alternate-reverse наоборот.</p>
+  <div class="stage col"><div class="p2">
+  <div class="p2-row"><span>normal</span><div class="p2-track"><i class="p2-ball p2-normal"></i></div></div>
+  <div class="p2-row"><span>reverse</span><div class="p2-track"><i class="p2-ball p2-reverse"></i></div></div>
+  <div class="p2-row"><span>alternate</span><div class="p2-track"><i class="p2-ball p2-alternate"></i></div></div>
+  <div class="p2-row"><span>alternate-reverse</span><div class="p2-track"><i class="p2-ball p2-alternate-reverse"></i></div></div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="p2"&gt;
+  &lt;div class="p2-row"&gt;&lt;span&gt;normal&lt;/span&gt;&lt;div class="p2-track"&gt;&lt;i class="p2-ball p2-normal"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p2-row"&gt;&lt;span&gt;reverse&lt;/span&gt;&lt;div class="p2-track"&gt;&lt;i class="p2-ball p2-reverse"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p2-row"&gt;&lt;span&gt;alternate&lt;/span&gt;&lt;div class="p2-track"&gt;&lt;i class="p2-ball p2-alternate"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p2-row"&gt;&lt;span&gt;alternate-reverse&lt;/span&gt;&lt;div class="p2-track"&gt;&lt;i class="p2-ball p2-alternate-reverse"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.p2-row { display: flex; align-items: center; gap: 10px; }
+.p2-row span { width: 120px; font-size: 14px; }
+.p2-track { position: relative; flex: 1; height: 24px; }
+.p2-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p2-run 2s linear infinite;
+}
+@keyframes p2-run {
+  from { left: 0; }
+  to { left: calc(100% - 22px); }
+}
+.p2-reverse { animation-direction: reverse; }
+.p2-alternate { animation-direction: alternate; }
+.p2-alternate-reverse { animation-direction: alternate-reverse; }</code></pre>
+  </details>
+</article>
+<article class="card" id="p3">
+  <h3>fill-mode: что после конца</h3>
+  <p class="desc">none: после анимации шарик возвращается. forwards: остаётся на конечном кадре.</p>
+  <div class="stage col"><div class="p3">
+  <div class="p3-row"><span>none</span><div class="p3-track"><i class="p3-ball p3-none"></i></div></div>
+  <div class="p3-row"><span>forwards</span><div class="p3-track"><i class="p3-ball p3-forwards"></i></div></div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-replay>↻ Повторить</button><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="p3"&gt;
+  &lt;div class="p3-row"&gt;&lt;span&gt;none&lt;/span&gt;&lt;div class="p3-track"&gt;&lt;i class="p3-ball p3-none"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="p3-row"&gt;&lt;span&gt;forwards&lt;/span&gt;&lt;div class="p3-track"&gt;&lt;i class="p3-ball p3-forwards"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.p3-row { display: flex; align-items: center; gap: 10px; }
+.p3-row span { width: 80px; font-size: 14px; }
+.p3-track { position: relative; flex: 1; height: 24px; }
+.p3-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p3-run 1.5s ease-in-out;
+}
+@keyframes p3-run {
+  from { left: 0; }
+  to { left: calc(100% - 22px); }
+}
+.p3-forwards { animation-fill-mode: forwards; }</code></pre>
+  </details>
+</article>
+<article class="card" id="p4">
+  <h3>delay и both: по очереди</h3>
+  <p class="desc">Задержка у каждого блока своя. both не даёт блокам мигнуть в начале и оставляет конечный вид.</p>
+  <div class="stage"><div class="p4">
+  <div style="--i: 0">1</div>
+  <div style="--i: 1">2</div>
+  <div style="--i: 2">3</div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-replay>↻ Повторить</button><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="p4"&gt;
+  &lt;div style="--i: 0"&gt;1&lt;/div&gt;
+  &lt;div style="--i: 1"&gt;2&lt;/div&gt;
+  &lt;div style="--i: 2"&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.p4 { display: flex; gap: 12px; }
+.p4 div {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #972996;
+  color: #ffffff;
+  font-size: 26px;
+  animation: p4-pop 0.5s ease-out both;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+@keyframes p4-pop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="p5">
+  <h3>play-state: пауза по наведению</h3>
+  <p class="desc">Наведите мышь на круг: animation-play-state: paused останавливает, но не сбрасывает.</p>
+  <div class="stage"><div class="p5-spin"></div></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="p5-spin"&gt;&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.p5-spin {
+  width: 64px;
+  height: 64px;
+  border: 8px solid #e6d3e6;
+  border-top-color: #972996;
+  border-radius: 50%;
+  animation: p5-spin 1.2s linear infinite;
+}
+.p5-spin:hover {
+  animation-play-state: paused;
+}
+@keyframes p5-spin {
+  to { transform: rotate(360deg); }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="p6">
+  <h3>iteration-count: число повторов</h3>
+  <p class="desc">Подпрыгивание один раз, три раза и без конца.</p>
+  <div class="stage pad-top"><div class="p6">
+  <div><i class="p6-ball p6-one"></i><span>1</span></div>
+  <div><i class="p6-ball p6-three"></i><span>3</span></div>
+  <div><i class="p6-ball p6-inf"></i><span>infinite</span></div>
+</div></div>
+  
+  <div class="row-btns"><button class="mini" data-replay>↻ Повторить</button><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="p6"&gt;
+  &lt;div&gt;&lt;i class="p6-ball p6-one"&gt;&lt;/i&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;i class="p6-ball p6-three"&gt;&lt;/i&gt;&lt;span&gt;3&lt;/span&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;i class="p6-ball p6-inf"&gt;&lt;/i&gt;&lt;span&gt;infinite&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.p6 { display: flex; gap: 40px; align-items: flex-end; }
+.p6 div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.p6 span { font-size: 14px; }
+.p6-ball {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #972996;
+  animation: p6-bounce 0.6s ease-in-out;
+}
+@keyframes p6-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-50px); }
+}
+.p6-one { animation-iteration-count: 1; }
+.p6-three { animation-iteration-count: 3; }
+.p6-inf { animation-iteration-count: infinite; }</code></pre>
+  </details>
+</article>
+</div>
+</section>
+  <section class="group" id="media">
+<h2>Условия: @media</h2>
+<p class="lead">13 примеров. Каждое «да» или «нет» включается самим CSS, без JavaScript.</p>
+<div class="grid">
+<article class="card" id="m1">
+  <h3>Телефон, планшет или компьютер</h3>
+  <p class="desc">Три слова, показано одно. Меняйте ширину окна браузера.</p>
+  <div class="stage"><p class="m-line">Сейчас это: <b class="m1-pc">компьютер</b><b class="m1-tablet">планшет</b><b class="m1-phone">телефон</b></p></div>
+  <p class="tip">Потяните границу окна. Порог 1000px и 600px.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Сейчас это: &lt;b class="m1-pc"&gt;компьютер&lt;/b&gt;&lt;b class="m1-tablet"&gt;планшет&lt;/b&gt;&lt;b class="m1-phone"&gt;телефон&lt;/b&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m1-tablet, .m1-phone { display: none; }
+
+@media (max-width: 1000px) {
+  .m1-pc { display: none; }
+  .m1-tablet { display: inline; }
+}
+@media (max-width: 600px) {
+  .m1-tablet { display: none; }
+  .m1-phone { display: inline; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m2">
+  <h3>Колонки: 4, 2 или 1</h3>
+  <p class="desc">Сетка перестраивается: на узком экране колонок меньше.</p>
+  <div class="stage"><div class="m2-grid">
+  <div>1</div><div>2</div><div>3</div><div>4</div>
+</div></div>
+  <p class="tip">Блок с одной колонкой станет выше.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="m2-grid"&gt;
+  &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m2-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.m2-grid div {
+  padding: 10px;
+  background: #972996;
+  color: #ffffff;
+  border-radius: 8px;
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .m2-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .m2-grid { grid-template-columns: 1fr; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m3">
+  <h3>Меню: в ряд или в столбик</h3>
+  <p class="desc">Горизонтальное меню на широком экране, вертикальное на узком.</p>
+  <div class="stage"><div class="m3-menu">
+  <a href="#">Главная</a>
+  <a href="#">Игры</a>
+  <a href="#">Контакты</a>
+</div></div>
+  <p class="tip">Порог 800px.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="m3-menu"&gt;
+  &lt;a href="#"&gt;Главная&lt;/a&gt;
+  &lt;a href="#"&gt;Игры&lt;/a&gt;
+  &lt;a href="#"&gt;Контакты&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m3-menu {
+  display: flex;
+  gap: 8px;
+}
+.m3-menu a {
+  padding: 8px 16px;
+  background: #f3e6f3;
+  color: #7a1f79;
+  border-radius: 8px;
+  text-decoration: none;
+}
+@media (max-width: 800px) {
+  .m3-menu { flex-direction: column; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m4">
+  <h3>Размер заголовка</h3>
+  <p class="desc">Заголовок уменьшается вместе с экраном.</p>
+  <div class="stage"><p class="m4-title">Заголовок страницы</p></div>
+  <p class="tip">Пороги 900px и 600px.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m4-title"&gt;Заголовок страницы&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m4-title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .m4-title { font-size: 28px; }
+}
+@media (max-width: 600px) {
+  .m4-title { font-size: 20px; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m5">
+  <h3>Ориентация экрана</h3>
+  <p class="desc">landscape: ширина больше высоты. portrait: высота больше ширины. Попробуйте повернуть телефон.</p>
+  <div class="stage"><p class="m-line">Окно шире, чем выше (landscape): <span class="m5-off no">нет</span><span class="m5-on yes">да</span></p></div>
+  <p class="tip">Сделайте окно узким и высоким: ответ изменится.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Окно шире, чем выше (landscape): &lt;span class="m5-off no"&gt;нет&lt;/span&gt;&lt;span class="m5-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m5-on { display: none; }
+
+@media (orientation: landscape) {
+  .m5-on { display: inline; }
+  .m5-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m6">
+  <h3>Тёмная тема системы</h3>
+  <p class="desc">Цвета берутся из настройки операционной системы.</p>
+  <div class="stage"><div class="m6-card">
+  <span class="m6-light">Светлая тема</span>
+  <span class="m6-dark">Тёмная тема</span>
+</div></div>
+  <p class="tip">Поменяйте тему в настройках Windows, macOS или телефона.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;div class="m6-card"&gt;
+  &lt;span class="m6-light"&gt;Светлая тема&lt;/span&gt;
+  &lt;span class="m6-dark"&gt;Тёмная тема&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m6-card {
+  padding: 14px 28px;
+  border: 2px solid #972996;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 22px;
+}
+.m6-dark { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .m6-card { background: #222222; color: #ffffff; }
+  .m6-light { display: none; }
+  .m6-dark { display: inline; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m7">
+  <h3>Мышь или палец</h3>
+  <p class="desc">hover: hover есть у мыши. pointer: coarse — «грубый» указатель, палец.</p>
+  <div class="stage"><p class="m-line m7-mouse">Есть мышь: <span class="m7-mouse-off no">нет</span><span class="m7-mouse-on yes">да</span></p>
+<p class="m-line">Управление пальцем: <span class="m7-touch-off no">нет</span><span class="m7-touch-on yes">да</span></p></div>
+  <p class="tip">На компьютере: мышь да, палец нет. На телефоне наоборот.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line m7-mouse"&gt;Есть мышь: &lt;span class="m7-mouse-off no"&gt;нет&lt;/span&gt;&lt;span class="m7-mouse-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;
+&lt;p class="m-line"&gt;Управление пальцем: &lt;span class="m7-touch-off no"&gt;нет&lt;/span&gt;&lt;span class="m7-touch-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m7-mouse-on, .m7-touch-on { display: none; }
+
+@media (hover: hover) {
+  .m7-mouse-on { display: inline; }
+  .m7-mouse-off { display: none; }
+}
+@media (pointer: coarse) {
+  .m7-touch-on { display: inline; }
+  .m7-touch-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m8">
+  <h3>Диапазон: только планшеты</h3>
+  <p class="desc">and объединяет два условия: нужны оба сразу.</p>
+  <div class="stage"><p class="m-line">Ширина от 601px до 1000px: <span class="m8-off no">нет</span><span class="m8-on yes">да</span></p></div>
+  <p class="tip">Включится только в узком диапазоне ширины.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Ширина от 601px до 1000px: &lt;span class="m8-off no"&gt;нет&lt;/span&gt;&lt;span class="m8-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m8-on { display: none; }
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  .m8-on { display: inline; }
+  .m8-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m9">
+  <h3>«Или»: запятая</h3>
+  <p class="desc">Запятая работает как «или»: достаточно одного условия.</p>
+  <div class="stage"><p class="m-line">Узкий экран ИЛИ вертикальный: <span class="m9-off no">нет</span><span class="m9-on yes">да</span></p></div>
+  <p class="tip">Включится, если окно уже 600px или выше, чем шире.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Узкий экран ИЛИ вертикальный: &lt;span class="m9-off no"&gt;нет&lt;/span&gt;&lt;span class="m9-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m9-on { display: none; }
+
+@media (max-width: 600px), (orientation: portrait) {
+  .m9-on { display: inline; }
+  .m9-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m10">
+  <h3>Высота окна</h3>
+  <p class="desc">Условия бывают и про высоту: например, чтобы шапка не занимала пол-экрана.</p>
+  <div class="stage"><p class="m-line">Высота окна не больше 600px: <span class="m10-off no">нет</span><span class="m10-on yes">да</span></p></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Высота окна не больше 600px: &lt;span class="m10-off no"&gt;нет&lt;/span&gt;&lt;span class="m10-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m10-on { display: none; }
+
+@media (max-height: 600px) {
+  .m10-on { display: inline; }
+  .m10-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m11">
+  <h3>Плотность пикселей</h3>
+  <p class="desc">Телефоны и некоторые ноутбуки имеют экраны с двойной плотностью: для них можно подставить чёткие картинки.</p>
+  <div class="stage"><p class="m-line">Чёткий экран (Retina): <span class="m11-off no">нет</span><span class="m11-on yes">да</span></p></div>
+  
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Чёткий экран (Retina): &lt;span class="m11-off no"&gt;нет&lt;/span&gt;&lt;span class="m11-on yes"&gt;да&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m11-on { display: none; }
+
+@media (min-resolution: 2dppx) {
+  .m11-on { display: inline; }
+  .m11-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m12">
+  <h3>Печать страницы</h3>
+  <p class="desc">Правила для печати: лишнее скрываем. Нажмите кнопку и посмотрите предпросмотр.</p>
+  <div class="stage"><button class="m12-btn" onclick="window.print()">Печать страницы</button></div>
+  <p class="tip">В печать попадут только описания и код: кнопки и демо скрыты.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;button class="m12-btn" onclick="window.print()"&gt;Печать страницы&lt;/button&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m12-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #972996;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media print {
+  .toolbar, .nav, .stage, button { display: none; }
+  body { background: #ffffff; }
+}</code></pre>
+  </details>
+</article>
+<article class="card" id="m13">
+  <h3>Уменьшение движения</h3>
+  <p class="desc">Если человек включил в системе «уменьшить движение», анимации на этой странице отключаются.</p>
+  <div class="stage"><p class="m-line">Движение уменьшено: <span class="m13-off no">нет</span><span class="m13-on yes">да, анимации выключены</span></p></div>
+  <p class="tip">Правило с !important действует на всю страницу. Это доброе правило для людей, которым движение мешает.</p>
+  <div class="row-btns"><button class="mini" data-copy>Копировать код</button></div>
+  <details>
+    <summary>Показать код</summary>
+    <div class="code-label">HTML</div>
+    <pre><code>&lt;p class="m-line"&gt;Движение уменьшено: &lt;span class="m13-off no"&gt;нет&lt;/span&gt;&lt;span class="m13-on yes"&gt;да, анимации выключены&lt;/span&gt;&lt;/p&gt;</code></pre>
+    <div class="code-label">CSS</div>
+    <pre><code>.m13-on { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .m13-on { display: inline; }
+  .m13-off { display: none; }
+}</code></pre>
+  </details>
+</article>
+</div>
+</section>
+
+  <footer>Учебный пример: @keyframes, animation и @media</footer>
+</div>
+<script>
+const widthEl = document.getElementById("w");
+function showSize() { widthEl.textContent = window.innerWidth + " × " + window.innerHeight + " px"; }
+showSize();
+window.addEventListener("resize", showSize);
+
+// Пауза всех анимаций
+const pauseBtn = document.getElementById("pause");
+pauseBtn.addEventListener("click", function () {
+  const paused = document.body.classList.toggle("paused");
+  pauseBtn.textContent = paused ? "▶ Продолжить" : "⏸ Пауза";
+});
+
+// Повтор: заново вставляем содержимое сцены, анимация стартует с начала
+document.querySelectorAll("[data-replay]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const stage = btn.closest(".card").querySelector(".stage");
+    stage.innerHTML = stage.innerHTML;
+  });
+});
+
+// Копирование кода
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const codes = btn.closest(".card").querySelectorAll("code");
+    const text = Array.from(codes).map(function (c) { return c.textContent; }).join("\n\n");
+    const done = function () {
+      const old = btn.textContent;
+      btn.textContent = "Скопировано!";
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done); } else { done(); }
+  });
+});
+
+// Если в системе включено «уменьшить движение», показываем объяснение
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.getElementById("motion").style.display = "block";
+}
+</script>
+</body>
+</html>
