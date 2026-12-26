@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: black;
+            color: #ffff;
+            display: flex;
+            margin: 0;
+            padding: 30px 15px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-family: monospace;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 12ch;
+            animation: typing 2s steps(12);
+            font-size: 50px;
+            color:#ffff;
+            margin-bottom: 50px;
+            text-align: center;
+            text-shadow: 
+                0 0 5px #ffff,
+                0 0 15px #ea96e8e3,
+                0 0 30px #ff23fbc9;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg);}
+            to { transform: rotate(360deg);}
+        }
+        @keyframes color-change {
+            0% {background-color: rgb(146, 146, 226);}
+            50% {background-color: rgb(60, 60, 157);}
+            100% {background-color: darkblue;}
+        }
+        @keyframes twinkle {
+            0%, 100% {opacity: 0.3}
+            50% {opacity: 1}
+        }
+        .star {
+            position: relative;
+            background-color: rgb(255, 255, 255);
+            border-radius: 50%;
+            width: 3px;
+            height: 3px;
+            animation: twinkle 3s infinite;
+        }
+        .load {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #000000c9;
+            border-top: 3px solid #ea96e8e3;
+            border-radius: 50%;
+            animation: spin 1s infinite;
+            margin-bottom: 30px;
+        }
+        .gamegrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            gap: 20px;
+            width: 1000px;
+            margin: 0 auto;
+            padding: 0 auto;
+        }
+        .equalizer {
+            gap: 5px;
+            height: 80px;
+            align-items: flex-end;
+            display: flex;
+        }
+        .equalizer span {
+            background: #87e9ffc9;
+            width: 15px;
+            height: 100%;
+            border-radius: 3px;
+            transform-origin: bottom;
+            animation: equalizerr 1s ease-in-out infinite alternate;
+            animation-delay: var(--d);
+        }
+
+        @keyframes equalizerr {
+            from { transform: scaleY(0.4); }
+            to { transform: scaleY(1);}
+        }
+
+        .dots {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+        }
+        .dots span {
+            width: 15px;
+            height: 15px;
+            background: #4fd7f6c9;
+            animation: dot 1s ease-in-out infinite alternate;
+            border-radius: 50%;
+            animation-delay: calc(var(--i) * 0.4);
+        }
+
+        @keyframes dot {
+            from { opacity: 0.2; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes typing {
+            from {width: 0%}
+            to {width: 100%}
+        }
+        
+        .card {
+            width: 200px;
+            height: 300px;
+            perspective: 800px;
+            cursor: pointer;
+        }
+
+        .inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover .inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            inset:0;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            border-radius: 10px;
+            padding: 20px
+        }
+        .card:hover .card-back {
+            animation: color-change 3s infinite;
+        }
+        .card-front {
+            background-color: linear-gradient(90deg, #54d4ffc9, #3d87ffc9, #df3dffc9);
+            background-size: 100%;
+            animation: gradient 4s linear infinite;
+        }
+        @keyframes gradient {
+            from {background-position: 0%; }
+            to {background-position: 100%;}
+        }
+        .card-front h2 {
+            margin: 0;
+            font-size: 20px;
+            text-align: center;
+            text-shadow: 
+                0 0 10px #55effa;
+        }
+
+        .card-back {
+            background-color: aliceblue;
+            color:black;
+            transform: rotateY(180deg);
+            text-align: center;
+            font-size: 15px;
+        }
+    </style>
+<body>
+
+    <div class="equalizer">
+        <span style="--d: 0s"> </span>
+        <span style="--d: 0.2s"> </span>
+        <span style="--d: 0.4s"> </span>
+        <span style="--d: 0.1s"> </span>
+        <span style="--d: 0.3s"> </span>
+    </div>
+
+    <div class="dots">
+        <span style="--i: 0s"> </span>
+        <span style="--i: 1s"> </span>
+        <span style="--i: 2s"> </span>
+
+    <div class="star" style='left:-500px; top:10%'> </div>
+    <!-- <div class="star" style='left:70%; top:20%'> </div>
+    <div class="star" style='left:80%; top:30%'> </div>
+    <div class="star" style='left:90%; top:45%'> </div>
+    <div class="star" style='left:35%; top:55%'> </div>
+    <div class="star" style='left:40%; top:60%'> </div>
+    <div class="star" style='left:55%; top:70%'> </div>
+    <div class="star" style='left:65%; top:75%'> </div>
+    <div class="star" style='left:75%; top:80%'></div>
+    <div class="star" style='left:85%; top:90%'></div>
+    <div class="star" style='left:90%; top:95%'></div>
+    <div class="star"style='left:36%; top:85%'> </div>
+    <div class="star"style='left:78%; top:15%'> </div>
+    <div class="star"style='left:24%; top:65%'> </div>
+    <div class="star"style='left:58%; top:86%'> </div>
+    <div class="star"style='left:97%; top:12%'> </div>
+    <div class="star"style='left:13%; top:64%'> </div> -->
+    <h1> Мои игры </h1>
+
+    </div>
+    <div class = 'load'>
+    </div>
+    <div class="gamegrid">
+        <div class = 'card'> 
+            <div class="inner">
+                <div class="card-front" style="background-color: linear-gradient(90deg, #54d4ffc9, #3d87ffc9, #df3dffc9);">
+                    
+                    <h2> GTA </h2>
+                </div>
+                <div class="card-back">
+                    Игра 1 
+                </div>
+            </div>
+        </div>
+
+        <div class = 'card'> 
+            <div class="inner">
+                <div class="card-front">
+                    <h2> Norland </h2>
+                </div>
+                <div class="card-back">
+                    Игра 2
+                </div>
+            </div>
+        </div>
+
+        <div class = 'card'> 
+            <div class="inner">
+                <div class="card-front">
+                    <h2> Warcraft </h2>
+                </div>
+                <div class="card-back">
+                    Игра 3
+                </div>
+            </div>
+        </div>
+</body>
+</html>

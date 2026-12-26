@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+        }
+        .snow { position: absolute; inset: 0; overflow: hidden; --fall: 900px; }
+        .snow i {
+            position: absolute; top: -12px; left: var(--x);
+            width: var(--s); height: var(--s); border-radius: 50%;
+            background: #fff; opacity: .9;
+            animation:
+                fall var(--t) linear var(--d) infinite,
+                sway 3s ease-in-out var(--d) infinite alternate;
+        }
+        @keyframes fall { to { translate: 0 var(--fall); } }
+        @keyframes sway { to { transform: translateX(24px); } }
+
+        .garland {
+        list-style: none; width: 100%;
+        display: flex; justify-content: space-around; 
+        border-top: 3px solid #3a4a5e;
+        }
+        .garland li {
+        position: relative; width: 16px; height: 36px; margin-top: 10px;
+        border-radius: 50%;
+        background: var(--c); box-shadow: 0 0 16px 5px var(--c);
+        animation: blink 1.4s ease-in-out infinite alternate;
+        }
+        @keyframes blink { to { opacity: .35; box-shadow: 0 0 4px 1px var(--c); } }
+    </style>
+</head>
+<body>
+    <div class="snow">
+        <i style="--x:12%; --s:6px; --d:-2s; --t:7s"></i>
+        <i style="--x:40%; --s:10px; --d:-5s; --t:9s"></i>
+        <i style="--x:73%; --s:4px; --d:-1s; --t:6s"></i>
+    </div>
+    <ul class="garland">
+        <li style="--c: #ff4d5e;"></li>
+        <li style="--c: #ffd93d; animation-delay: -.35s;"></li>
+        <li style="--c: #4dff9a; animation-delay: -.7s;"></li>
+        <li style="--c: #4db8ff; animation-delay: -1.05s;"></li>
+        <li style="--c: #ffd93d; animation-delay: -.35s;"></li>
+        <li style="--c: #4dff9a; animation-delay: -.7s;"></li>
+    </ul>
+</body>
+</html>
